@@ -5,60 +5,12 @@
 <meta name="theme-color" content="#153d60"><meta name="description" content="گردو، راهنمای هوشمند سفر به یزد و اهواز" />
 <title>گردو | Gerdoo</title>
 <link rel="icon" href="assets/icon.png"><link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css">
-<link rel="preload" as="image" href="assets/walnut-intro.webp">
-<style>
-/* Lightweight cinematic first-launch sequence; transforms and opacity only. */
-#gerdoo-intro{position:fixed;inset:0;z-index:10000;overflow:hidden;isolation:isolate;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 25%,#fff5dc 0%,#e0c49b 38%,#af875e 72%,#60452f 100%);color:#553922;direction:ltr;touch-action:manipulation;transition:opacity .42s ease,visibility .42s}
-#gerdoo-intro.done{opacity:0;visibility:hidden;pointer-events:none}
-#gerdoo-intro .intro-wall{position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 50% 75%,transparent 0 42px,#6c4a3030 43px 44px,transparent 45px 67px);mask-image:linear-gradient(to bottom,#000 5%,transparent 78%);opacity:.52;transform:scaleX(1.45)}
-#gerdoo-intro .intro-light{position:absolute;inset:-10% -10% 12%;background:radial-gradient(ellipse at 44% 17%,#fff9e6d9,transparent 40%),linear-gradient(112deg,transparent 16%,#fff8df28 39%,transparent 58%);pointer-events:none}
-#gerdoo-intro .intro-floor{position:absolute;inset:62% -35% -28%;transform-origin:top center;transform:perspective(380px) rotateX(47deg);background:repeating-linear-gradient(90deg,transparent 0 94px,#fff4d21c 95px 96px),repeating-linear-gradient(0deg,#bd976725 0 70px,#835e441e 71px 72px),radial-gradient(ellipse at 50% 0%,#e6c99c,#ab805b 70%);box-shadow:0 -1px 25px #80572f28}
-#gerdoo-intro .intro-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,transparent 40%,#4d301b42 100%);pointer-events:none}
-#gerdoo-intro .intro-stage{position:absolute;width:min(64vw,280px);height:min(64vw,280px);left:50%;top:50%;transform:translate(-50%,-40%);overflow:visible}
-#gerdoo-intro .intro-shadow{position:absolute;left:8%;width:84%;height:13%;top:94%;background:radial-gradient(ellipse,#4a2d21b0 0%,#62462b55 41%,transparent 75%);transform:scale(.3);opacity:.15;filter:blur(4px)}
-#gerdoo-intro.play .intro-shadow{animation:gerdoo-shadow 2.45s linear both}
-#gerdoo-intro .intro-drop{position:absolute;inset:0;transform:translate3d(0,-100vh,0)}
-#gerdoo-intro.play .intro-drop{animation:gerdoo-drop 2.45s linear both}
-#gerdoo-intro .intro-body{position:absolute;left:12%;bottom:2%;width:76%;height:auto;object-fit:contain;filter:drop-shadow(3px 7px 7px #3b271a25);transform-origin:50% 100%;z-index:3;user-select:none;pointer-events:none}
-#gerdoo-intro.play .intro-body{animation:gerdoo-squash 2.45s linear both}
-#gerdoo-intro .intro-arm,#gerdoo-intro .intro-leg{position:absolute;z-index:2;opacity:0;background:linear-gradient(115deg,#d9a871 4%,#b57645 44%,#744825 97%);box-shadow:inset 2px 2px 4px #ffe2ac5c,2px 3px 4px #51311c28;transform-origin:50% 0%;border-radius:60%/40%}
-#gerdoo-intro .intro-arm{width:9%;height:36%;top:44%}
-#gerdoo-intro .intro-arm.left{left:18%;transform:rotate(22deg) scaleY(.1)}
-#gerdoo-intro .intro-arm.right{right:18%;transform:rotate(-22deg) scaleY(.1)}
-#gerdoo-intro .intro-arm:after{content:'';position:absolute;bottom:-5%;left:-24%;height:29%;width:145%;border-radius:45%;background:linear-gradient(130deg,#d7a36a,#925c33);box-shadow:inset 3px 2px 3px #f4cb9266}
-#gerdoo-intro .intro-leg{width:10%;height:22%;top:76%}
-#gerdoo-intro .intro-leg.left{left:35%;transform:scaleY(.1)}
-#gerdoo-intro .intro-leg.right{right:35%;transform:scaleY(.1)}
-#gerdoo-intro .intro-leg:after{content:'';position:absolute;width:175%;height:36%;left:-38%;bottom:-4%;border-radius:55% 60% 48% 48%;background:linear-gradient(120deg,#d4a36a,#86512d);box-shadow:inset 2px 2px 4px #f6d69d85}
-#gerdoo-intro.play .intro-arm.left{animation:gerdoo-arm-l .45s 1.95s cubic-bezier(.15,1.4,.4,1) both}#gerdoo-intro.play .intro-arm.right{animation:gerdoo-arm-r .45s 1.95s cubic-bezier(.15,1.4,.4,1) both}#gerdoo-intro.play .intro-leg{animation:gerdoo-leg .32s 1.91s ease-out both}
-#gerdoo-intro .intro-face{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none}
-#gerdoo-intro.play .intro-face{animation:gerdoo-face .25s 2.18s ease both}
-#gerdoo-intro .intro-eye{position:absolute;top:35%;width:8%;height:9%;background:radial-gradient(circle at 34% 26%,#fff 0 12%,#4d3326 15% 35%,#251c18 40% 72%,#8d5c3c 75%);border:1px solid #663817;border-radius:48%;box-shadow:0 2px 2px #4f2a1750}
-#gerdoo-intro .intro-eye.left{left:37%}#gerdoo-intro .intro-eye.right{right:37%}
-#gerdoo-intro .intro-smile{position:absolute;left:46.5%;top:49%;width:7%;height:5%;border-bottom:2px solid #552b15;border-radius:0 0 70% 70%}
-#gerdoo-intro .intro-ring{position:absolute;left:18%;top:93%;width:64%;height:18%;border:1px solid #fff2d88c;border-radius:50%;opacity:0;transform:scale(.3)}
-#gerdoo-intro.play .intro-ring.one{animation:gerdoo-ring .46s .88s ease-out both}#gerdoo-intro.play .intro-ring.two{animation:gerdoo-ring .37s 1.77s ease-out both}
-#gerdoo-intro .intro-skip{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:9;color:#fff4de;background:#402a1f6b;border:1px solid #fff2d92f;border-radius:999px;padding:8px 18px;font-size:13px;font-weight:600;min-height:44px;backdrop-filter:blur(5px)}
-@keyframes gerdoo-drop{0%{transform:translate3d(0,-100vh,0) rotate(-23deg);animation-timing-function:cubic-bezier(.5,0,.82,.55)}36%{transform:translate3d(0,0,0) rotate(8deg);animation-timing-function:cubic-bezier(.12,.6,.35,1)}53%{transform:translate3d(0,-36%,0) rotate(-8deg);animation-timing-function:cubic-bezier(.6,0,.85,.7)}72%{transform:translate3d(0,0,0) rotate(3deg)}84%,100%{transform:translate3d(0,0,0) rotate(0)}}
-@keyframes gerdoo-squash{0%,32%,44%,66%{transform:scale(1)}36%{transform:scale(1.13,.86)}72%{transform:scale(1.09,.92)}82%,100%{transform:translateY(-13%) scale(1)}}
-@keyframes gerdoo-shadow{0%{transform:scale(.25);opacity:.08;filter:blur(12px)}36%,72%,94%,100%{transform:scale(1);opacity:.88;filter:blur(3px)}53%{transform:scale(.65);opacity:.35;filter:blur(8px)}83%{transform:scale(1);opacity:.88;filter:blur(3px)}}
-@keyframes gerdoo-arm-l{0%{opacity:0;transform:rotate(12deg) scaleY(.05)}100%{opacity:1;transform:rotate(30deg) scaleY(1)}}@keyframes gerdoo-arm-r{0%{opacity:0;transform:rotate(-12deg) scaleY(.05)}100%{opacity:1;transform:rotate(-30deg) scaleY(1)}}@keyframes gerdoo-leg{0%{opacity:0;transform:scaleY(.05)}100%{opacity:1;transform:scaleY(1)}}@keyframes gerdoo-face{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}@keyframes gerdoo-ring{0%{opacity:.55;transform:scale(.3)}100%{opacity:0;transform:scale(1.6)}}
-@media(prefers-reduced-motion:reduce){#gerdoo-intro{display:none!important}}
-</style>
+<link rel="stylesheet" href="style.css?v=4">
 </head>
-<body data-city="yazd">
+<body data-city="yazd" data-onboard="true">
 <div id="app"></div>
-<div id="gerdoo-intro" aria-label="Gerdoo" role="region">
- <div class="intro-wall"></div><div class="intro-light"></div><div class="intro-floor"></div><div class="intro-vignette"></div>
- <div class="intro-stage" aria-hidden="true"><div class="intro-shadow"></div><div class="intro-ring one"></div><div class="intro-ring two"></div><div class="intro-drop"><i class="intro-arm left"></i><i class="intro-arm right"></i><i class="intro-leg left"></i><i class="intro-leg right"></i><img class="intro-body" src="assets/walnut-intro.webp" alt="" decoding="async" fetchpriority="high"><div class="intro-face"><i class="intro-eye left"></i><i class="intro-eye right"></i><i class="intro-smile"></i></div></div></div>
- <button class="intro-skip" type="button" aria-label="Skip intro">رد کردن</button>
-</div>
-<script>
-(()=>{const intro=document.getElementById('gerdoo-intro');const img=intro.querySelector('.intro-body');let started=false,finished=false,timer,loadTimer;const end=()=>{if(finished)return;finished=true;clearTimeout(timer);clearTimeout(loadTimer);intro.classList.add('done');intro.setAttribute('aria-hidden','true');setTimeout(()=>intro.remove(),460)};let shown=false;try{shown=sessionStorage.getItem('gerdoo.intro.v1')==='1';sessionStorage.setItem('gerdoo.intro.v1','1')}catch{};if(shown||matchMedia('(prefers-reduced-motion: reduce)').matches){intro.remove();return}const start=()=>{if(started||finished)return;started=true;clearTimeout(loadTimer);intro.classList.add('play');timer=setTimeout(end,3550)};intro.querySelector('button').addEventListener('click',end);if(img.complete&&img.naturalWidth)start();else{img.addEventListener('load',start,{once:true});img.addEventListener('error',end,{once:true});loadTimer=setTimeout(()=>{if(img.complete&&img.naturalWidth)start();else end()},1300)}})();
-</script>
-
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="modal"></dialog>
-<script src="app.js" defer></script>
+<script src="app.js?v=4" defer></script>
+<script>window.addEventListener("pageshow",event=>{if(event.persisted)window.location.reload()});</script>
 </body></html>

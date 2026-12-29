@@ -16,3 +16,45 @@ main{padding:27px 0 90px}.hero{position:relative;min-height:350px;border-radius:
 @media(max-width:980px){.guide-fab{bottom:83px;inset-inline-end:14px;width:55px;height:55px}}
 @media(max-width:600px){.welcome-layout{grid-template-columns:1fr;gap:20px;padding:25px 0;max-width:380px}.welcome-portrait{max-height:285px;aspect-ratio:5/4}.welcome-portrait>img{object-position:center 25%}.welcome-caption{font-size:.83rem;padding:8px;bottom:9px;inset-inline:9px}.welcome-caption img{width:27px;height:27px}.welcome-selection .onboard-title{margin-bottom:13px}.language-choice{font-size:1.12rem;padding:12px 16px}.language-choices{gap:7px}.guide-panel{gap:12px;padding:12px;border-radius:20px}.guide-photo{flex-basis:94px;height:132px;border-radius:14px}.guide-copy h2{font-size:1.15rem}.guide-copy p{font-size:.82rem;margin-bottom:8px}.guide-label{font-size:.75rem}.guide-copy .button{font-size:.75rem;padding:8px 11px}.guide-fab{bottom:79px}}
 @media(prefers-reduced-motion:no-preference){.welcome-portrait>img,.guide-photo img{animation:guideAlive 6s ease-in-out infinite alternate}.guide-fab:hover{transform:translateY(-3px)}@keyframes guideAlive{from{transform:scale(1.015)}to{transform:scale(1.045) translateY(-2px)}}}
+
+/* Dark cinematic onboarding, independent of the selected in-app theme. */
+body[data-onboard=true]{color-scheme:dark;--bg:#0e1012;--surface:#1b1e22;--ink:#f7f0e5;--muted:#b7b2aa;--line:#393b3e;--primary:#dec295;--accent:#d9b786;--soft:#302a23;--shadow:0 24px 70px #0006;background:radial-gradient(ellipse at 50% 20%,#2b2722 0%,#111316 48%,#090b0d 100%);background-attachment:fixed}
+body[data-onboard=true] .onboard{max-width:900px;min-height:100svh;padding-block:22px 30px}
+body[data-onboard=true] .onboard-top{width:100%;margin-inline:auto}
+body[data-onboard=true] .onboard-title{margin:clamp(22px,4vh,42px) auto 18px}
+body[data-onboard=true] .onboard-title h1{font-size:clamp(1.55rem,4vw,2.4rem);font-weight:700;letter-spacing:-.03em}
+.onboard-carousel{width:min(100%,520px);margin:0 auto}
+.onboard-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:26px;box-shadow:0 24px 60px #0007;touch-action:pan-x pan-y;isolation:isolate}
+.onboard-track::-webkit-scrollbar{display:none}
+.onboard-slide{flex:0 0 100%;min-width:0;position:relative;scroll-snap-align:start;scroll-snap-stop:always;min-height:350px;height:clamp(355px,55svh,510px);overflow:hidden;background:#17171a;isolation:isolate}
+.slide-art,.slide-shade{position:absolute;inset:0;pointer-events:none}
+.slide-art img{height:100%;width:100%;object-fit:cover;object-position:50% 28%;filter:brightness(.77) saturate(.83)}
+.language-slide .slide-art img{object-position:center 25%}
+.city-slide .slide-art img{object-position:center}
+.slide-shade{background:linear-gradient(to bottom,#0c101125 0%,transparent 34%,#14141470 63%,#0b0d10f5 96%),linear-gradient(90deg,#1212122e,transparent 30%,transparent 70%,#12121235);box-shadow:inset 0 0 0 1px #ffffff18}
+.slide-content{position:absolute;bottom:0;left:0;right:0;text-align:center;padding:24px 24px 22px;z-index:2}
+.slide-content h2{color:#fff7e9;font-size:clamp(2rem,6vw,3rem);text-shadow:0 3px 20px #000a}
+.slide-content p{color:#e6ded2;font-size:.95rem;margin:5px 0 9px}
+.slide-select{width:min(100%,340px);min-height:49px;display:block;margin:12px auto 0;border-radius:14px;font-weight:700;background:var(--slide-accent);color:#171717;border:1px solid #fff4;box-shadow:0 6px 25px #0005}
+.carousel-controls{display:flex;align-items:center;justify-content:space-between;margin:12px auto 0;width:min(100%,320px);gap:14px}
+.carousel-arrow{display:grid;place-items:center;width:47px;height:47px;border:1px solid #ffffff30;background:#ffffff09;color:#fff4d8;border-radius:50%;font-size:2rem;line-height:1}
+.carousel-arrow:disabled{opacity:.27;cursor:default}
+.carousel-dots{display:flex;align-items:center;gap:2px}
+.carousel-dot{width:28px;min-height:40px;padding:0;display:grid;place-items:center}
+.carousel-dot:before{content:'';width:7px;height:7px;border-radius:10px;background:#ffffff40;transition:width .22s,background .22s}
+.carousel-dot.active:before{width:23px;background:#dfc39b}
+.swipe-hint{text-align:center;font-size:.79rem;letter-spacing:0;margin-top:3px;color:#b8b2a8}
+body[data-onboard=true] .entry-grid{margin:30px auto auto;max-width:680px}
+body[data-onboard=true] .entry-card{background:linear-gradient(150deg,#25262a,#141719);border-color:#ffffff21}
+body[data-onboard=true] .entry-card .entry-symbol{color:#dec295}
+body[data-onboard=true] .back{margin-top:14px;color:#d4cbbd}
+@media(min-width:650px){.language-slide .slide-art img{object-fit:contain;background:radial-gradient(ellipse at 50% 40%,#39342d,#131719 75%)}}
+@media(max-width:600px){body[data-onboard=true] .onboard{padding-inline:19px;padding-block:17px 22px}.onboard-track{border-radius:23px}.onboard-slide{min-height:330px;height:clamp(330px,55svh,450px)}.slide-content{padding:18px 18px 20px}.carousel-controls{margin-top:9px}.entry-grid{gap:12px}body[data-onboard=true] .entry-grid{margin-top:12px}}
+/* Opening is part of the actual language screen, never a blocking splash. */
+@media(prefers-reduced-motion:no-preference){
+ .onboard.first-entry .onboard-top{animation:gerdoo-enter .46s cubic-bezier(.2,.8,.2,1) both}
+ .onboard.first-entry .onboard-title{animation:gerdoo-enter .55s .06s cubic-bezier(.2,.8,.2,1) both}
+ .onboard.first-entry .onboard-carousel{animation:gerdoo-reveal .72s .08s cubic-bezier(.2,.8,.2,1) both}
+ @keyframes gerdoo-enter{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes gerdoo-reveal{from{opacity:0;transform:translateY(24px) scale(.965);filter:brightness(.65)}to{opacity:1;transform:translateY(0) scale(1);filter:brightness(1)}}
+}
