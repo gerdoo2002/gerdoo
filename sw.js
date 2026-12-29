@@ -1,9 +1,22 @@
-const CACHE='gerdoo-v4';
-const ASSETS=['./','./index.html','./style.css?v=4','./app.js?v=4','./manifest.webmanifest','./assets/icon.png',...Array.from({length:3},(_,i)=>'./assets/person-'+i+'.webp'),...Array.from({length:2},(_,i)=>'./assets/guide-'+i+'.webp'),...Array.from({length:2},(_,i)=>'./assets/city-'+i+'.webp'),...Array.from({length:8},(_,i)=>'./assets/place-'+i+'.webp')];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+const VERSION='5';
+const CACHE='gerdoo-v'+VERSION;
+const ASSETS=['./index.html','./style.css?v=4','./app.js?v=5','./manifest.webmanifest','./assets/icon.png',...Array.from({length:3},(_,i)=>'./assets/person-'+i+'.webp'),...Array.from({length:2},(_,i)=>'./assets/guide-'+i+'.webp'),...Array.from({length:2},(_,i)=>'./assets/city-'+i+'.webp'),...Array.from({length:8},(_,i)=>'./assets/place-'+i+'.webp')];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE&&(k.startsWith('gerdou-')||k.startsWith('gerdoo-'))).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;
- if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(()=>caches.match('./index.html')));return}
+ if(e.request.mode==='navigate'){
+  e.respondWith((async()=>{
+   try{
+    // Fetch the current document from the network without using the mobile HTTP cache.
+    // The revision also keeps the canonical address pointed at a fresh CDN object.
+    const url=new URL(e.request.url);
+    url.searchParams.set('v',VERSION);
+    const response=await fetch(url.href,{cache:'no-store',credentials:'same-origin'});
+    if(response.ok){const cache=await caches.open(CACHE);await cache.put('./index.html',response.clone())}
+    return response;
+   }catch(error){const cached=await caches.match('./index.html');if(cached)return cached;throw error}
+  })());return;
+ }
  e.respondWith(caches.match(e.request).then(cached=>cached||fetch(e.request).then(response=>{if(response.ok){const cloned=response.clone();caches.open(CACHE).then(c=>c.put(e.request,cloned))}return response})));
 });
