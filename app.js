@@ -47,17 +47,21 @@ function changePage(page){state.page=page;state.search='';state.filter='all';sav
 function onboardingCarousel(type,items){
  const isLanguage=type==='language';
  const labels=state.lang==='en'?['Previous','Next','Select','Swipe to explore']:state.lang==='ar'?['السابق','التالي','اختيار','مرّر للاستكشاف']:['قبلی','بعدی','انتخاب','برای دیدن گزینه‌های دیگر ورق بزن'];
- return '<div class="onboard-carousel"><div class="onboard-track" tabindex="0" aria-label="'+esc(isLanguage?t('changeLanguage'):labels[3])+'" dir="ltr">'+items.map((r,i)=>'<article class="onboard-slide '+type+'-slide" style="--slide-accent:'+r.color+'"><div class="slide-art"><img src="'+r.img+'" alt="" '+(i===0?'fetchpriority="high"':'loading="lazy"')+'><div class="slide-shade"></div></div><div class="slide-content" dir="'+(r.dir|| (state.lang==='en'?'ltr':'rtl'))+'"><p class="slide-kicker">'+esc(r.prompt||t('cityTitle'))+'</p>'+(isLanguage?'':'<h2 lang="'+(r.lang||state.lang)+'">'+esc(r.title)+'</h2>')+(r.desc?'<p>'+esc(r.desc)+'</p>':'')+'<button class="slide-select" data-act="'+type+'Start" data-arg="'+r.id+'">'+esc(isLanguage?r.title:(r.select||labels[2]))+'</button></div></article>').join('')+'</div><div class="carousel-controls" dir="ltr"><button class="carousel-arrow" data-slide-move="-1" aria-label="'+labels[0]+'">‹</button><div class="carousel-dots">'+items.map((r,i)=>'<button class="carousel-dot '+(i===0?'active':'')+'" data-slide-index="'+i+'" aria-label="'+esc(r.title)+'" aria-current="'+(i===0?'true':'false')+'"></button>').join('')+'</div><button class="carousel-arrow" data-slide-move="1" aria-label="'+labels[1]+'">›</button></div>'+(isLanguage?'':'<p class="swipe-hint">'+labels[3]+'</p>')+'</div>'
+ return '<div class="onboard-carousel"><div class="onboard-track" tabindex="0" aria-label="'+esc(isLanguage?t('changeLanguage'):labels[3])+'" dir="ltr">'+items.map((r,i)=>'<article class="onboard-slide '+type+'-slide" data-slide-id="'+r.id+'" style="--slide-accent:'+r.color+'"><div class="slide-art"><img src="'+r.img+'" alt="" '+(i===0?'fetchpriority="high"':'loading="lazy"')+'>'+(isLanguage?'':'<canvas class="city-motion" width="768" height="1024" aria-hidden="true"></canvas>')+'<div class="slide-shade"></div></div><div class="slide-content" dir="'+(r.dir|| (state.lang==='en'?'ltr':'rtl'))+'"><p class="slide-kicker">'+esc(r.prompt||t('cityTitle'))+'</p>'+(isLanguage?'':'<h2 lang="'+(r.lang||state.lang)+'">'+esc(r.title)+'</h2>')+(r.desc?'<p>'+esc(r.desc)+'</p>':'')+'<button class="slide-select" data-act="'+type+'Start" data-arg="'+r.id+'">'+esc(isLanguage?r.title:(r.select||labels[2]))+'</button></div></article>').join('')+'</div><div class="carousel-controls" dir="ltr"><button class="carousel-arrow" data-slide-move="-1" aria-label="'+labels[0]+'">‹</button><div class="carousel-dots">'+items.map((r,i)=>'<button class="carousel-dot '+(i===0?'active':'')+'" data-slide-index="'+i+'" aria-label="'+esc(r.title)+'" aria-current="'+(i===0?'true':'false')+'"></button>').join('')+'</div><button class="carousel-arrow" data-slide-move="1" aria-label="'+labels[1]+'">›</button></div>'+(isLanguage?'':'<p class="swipe-hint">'+labels[3]+'</p>')+'</div>'
 }
+let releaseCarousel=()=>{};
 function bindCarousel(){
  const track=app.querySelector('.onboard-track');if(!track)return;
  const slides=[...track.children],dots=[...app.querySelectorAll('.carousel-dot')],arrows=[...app.querySelectorAll('.carousel-arrow')];
  const current=()=>Math.min(slides.length-1,Math.max(0,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))));
- const update=()=>{const i=current();dots.forEach((d,j)=>{d.classList.toggle('active',i===j);d.setAttribute('aria-current',String(i===j))});slides.forEach((slide,j)=>{slide.setAttribute('aria-hidden',String(i!==j));const select=slide.querySelector('.slide-select');if(select)select.tabIndex=i===j?0:-1});arrows[0].disabled=i===0;arrows[1].disabled=i===slides.length-1};
+ const desktop=matchMedia("(min-width:900px) and (hover:hover) and (pointer:fine)");
+ const allVisible=()=>!!track.closest(".first-entry,.city-entry")&&desktop.matches;
+ const update=()=>{const i=current();dots.forEach((d,j)=>{d.classList.toggle('active',i===j);d.setAttribute('aria-current',String(i===j))});slides.forEach((slide,j)=>{slide.setAttribute('aria-hidden',String(!allVisible()&&i!==j));const select=slide.querySelector('.slide-select');if(select)select.tabIndex=allVisible()||i===j?0:-1});arrows[0].disabled=i===0;arrows[1].disabled=i===slides.length-1};
  const go=i=>track.scrollTo({left:Math.min(slides.length-1,Math.max(0,i))*track.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  track.addEventListener('scroll',update,{passive:true});
+ const resize=()=>{if(track.isConnected)update();else desktop.removeEventListener('change',resize)};desktop.addEventListener('change',resize);releaseCarousel=()=>desktop.removeEventListener('change',resize);
  dots.forEach((d,j)=>d.addEventListener('click',()=>go(j)));arrows.forEach(a=>a.addEventListener('click',()=>go(current()+Number(a.dataset.slideMove))));
- track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(current()+(e.key==='ArrowRight'?1:-1))}});update();
+ track.addEventListener('keydown',e=>{if(!allVisible()&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();go(current()+(e.key==='ArrowRight'?1:-1))}});update();
 }
 function onboarding(){
  let content='';
@@ -67,7 +71,7 @@ function onboarding(){
  {id:'ar',title:'العربية',prompt:'اختر لغة رحلتك',lang:'ar',dir:'rtl',img:'assets/language-ar-v7.webp',color:'#c99677'}])}
  if(state.step===1){content='<div class="onboard-title"><h1>'+t('entry')+'</h1><p>'+t('entrySub')+'</p></div><div class="entry-grid"><div class="entry-card"><span class="entry-symbol" aria-hidden="true">◈</span><h2>'+t('guest')+'</h2><p>'+t('guestSub')+'</p>'+button(t('start'),'guest','','full')+'</div><div class="entry-card"><span class="entry-symbol" aria-hidden="true">✺</span><h2>'+t('profile')+'</h2><p>'+t('profileSub')+'</p>'+button(t('create'),'profileOpen','','full secondary')+'</div></div>'}
  if(state.step===2){content=onboardingCarousel('city',['yazd','ahvaz'].map(c=>({id:c,title:t(c),desc:t(c+'Line'),img:cityImg(c),color:c==='yazd'?'#65c5bd':'#f6a15f'})))}
- return '<div class="onboard fade '+(state.step===0?'first-entry immersive':state.step===2?'immersive':'')+'"><div class="onboard-top">'+brand()+'<div class="steps">'+[0,1,2].map(n=>'<span class="'+(n<=state.step?'active':'')+'"></span>').join('')+'</div></div>'+content+(state.step>0?'<button class="back" data-act="back">'+t('back')+'</button>':'')+'</div>';
+ return '<div class="onboard fade '+(state.step===0?'first-entry immersive':state.step===2?'city-entry immersive':'')+'"><div class="onboard-top">'+brand()+'<div class="steps">'+[0,1,2].map(n=>'<span class="'+(n<=state.step?'active':'')+'"></span>').join('')+'</div></div>'+content+(state.step>0?'<button class="back" data-act="back">'+t('back')+'</button>':'')+'</div>';
 }
 function navMarkup(mobile=false){return nav.filter(n=>!mobile||n[0]!=='more').map(n=>'<button class="'+(mobile?'':'navbtn ') +(state.page===n[0]?'active':'')+'" data-act="page" data-arg="'+n[0]+'">'+(mobile?'<b aria-hidden="true">'+n[1]+'</b>':'')+t(n[0])+'</button>').join('')}
 function header(){return '<header class="topbar"><div class="wrap"><button data-act="page" data-arg="home" aria-label="'+t('home')+'">'+brand()+'</button><nav aria-label="'+t('view')+'">'+navMarkup()+'</nav><div class="controls"><select id="citySelect" aria-label="'+t('changeCity')+'">'+['yazd','ahvaz'].map(c=>'<option value="'+c+'" '+(state.city===c?'selected':'')+'>'+t(c)+'</option>').join('')+'</select><select id="langSelect" aria-label="'+t('changeLanguage')+'">'+[['fa','فارسی'],['en','EN'],['ar','عربي']].map(c=>'<option value="'+c[0]+'" '+(state.lang===c[0]?'selected':'')+'>'+c[1]+'</option>').join('')+'</select><button class="icon" data-act="modeOpen" aria-label="'+t('mode')+'">◐</button><button class="icon" data-act="page" data-arg="more" aria-label="'+t('more')+'">◎</button></div></div></header>'}
@@ -94,7 +98,7 @@ function storiesPage(){const stories=state.stories.filter(s=>s.city===state.city
 function more(){return '<div class="page-head"><h1 style="font-size:2rem">'+t('more')+'</h1></div><div class="panel"><h2>'+esc(state.profile?.name||t('guestStatus'))+'</h2><p>'+t(state.profile?'localAccount':'guestStatus')+'</p><p class="notice">'+t('localProfile')+'</p>'+button(t('editProfile'),'profileOpen')+(state.profile?' '+button(t('signOut'),'signOut','','secondary'):'')+'</div><div class="tiles">'+feature('stories','storiesSub','storiesBtn','storiesOpen','▤')+feature('passportFeature','passportSub','passportBtn','passportOpen','✺')+feature('bookings','serviceSub','serviceBtn','servicesOpen','▧')+'</div>'}
 function seasonPage(){return '<div class="page-head"><h1 style="font-size:2rem">'+t('season')+'</h1></div><div class="panel"><h2>'+t(state.city)+'</h2><p>'+t(state.city==='yazd'?'seasonY':'seasonA')+'</p><div class="chips">'+['spring','summer','autumn','winter'].map(k=>'<button class="chip '+(state.season===k?'active':'')+'" data-act="season" data-arg="'+k+'">'+t(k)+'</button>').join('')+'</div></div>'+cards(cityList().filter(p=>state.season==='summer'?p.cat!=='nature':true))}
 function services(){return '<div class="page-head"><h1 style="font-size:2rem">'+t('bookings')+'</h1></div>'+empty('noOffers','noOffersSub')+'<div class="notice">'+t('serviceSub')+'</div>'}
-function render(){cls();if(!app)return;if(state.step<3){app.innerHTML=onboarding();bindCarousel();return}const pages={home,explore,planner,saved:favorites,passport,more,stories:storiesPage,season:seasonPage,services};app.innerHTML=header()+'<main class="wrap fade">'+(pages[state.page]||home)()+'</main><footer class="footer"><div class="wrap">'+t('sourceNote')+'</div></footer><nav class="mobile-nav">'+navMarkup(true)+'</nav>'+guideButton()}
+function render(){releaseCarousel();releaseCarousel=()=>{};cls();if(!app)return;if(state.step<3){app.innerHTML=onboarding();bindCarousel();if(state.step===2)bindCityMotion();return}const pages={home,explore,planner,saved:favorites,passport,more,stories:storiesPage,season:seasonPage,services};app.innerHTML=header()+'<main class="wrap fade">'+(pages[state.page]||home)()+'</main><footer class="footer"><div class="wrap">'+t('sourceNote')+'</div></footer><nav class="mobile-nav">'+navMarkup(true)+'</nav>'+guideButton()}
 function openDialog(html){modal.innerHTML='<div class="dialog-inner">'+html+'</div>';if(!modal.open)modal.showModal()}
 function dialogTop(title){return '<div class="dialog-top"><h2>'+esc(title)+'</h2><button class="icon" data-act="close" aria-label="'+t('close')+'">×</button></div>'}
 function detail(id){const p=byId(id);if(!p)return;openDialog(dialogTop(get(p.nom))+'<img class="dialog-photo" src="'+img(p)+'" alt="'+t('illustration')+'"><p>'+esc(get(p.desc))+'</p><p class="fineprint">'+t('illustration')+'</p><div class="notice"><b>'+t('practical')+'</b><p>'+t('practicalText')+'</p></div>'+mapLink(p)+' '+button(state.visited.includes(id)?t('unvisit'):t('visited'),'visit',id)+' '+button(state.saved.includes(id)?'♥ '+t('saved'):'♡ '+t('saved'),'favorite',id,'secondary')+'<p class="fineprint"><a href="'+p.src+'" target="_blank" rel="noopener noreferrer">'+t('source')+' ↗</a></p>');modal.dataset.detail=id}
@@ -138,3 +142,50 @@ function handle(act,arg){
 }
 function initialize(){app=document.getElementById('app');modal=document.getElementById('modal');render();document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;e.preventDefault();handle(el.dataset.act,el.dataset.arg||'')});document.addEventListener('change',e=>{const el=e.target;if(el.id==='citySelect'){state.city=el.value;state.page='home';state.filter='all';state.search='';draftPlan=null;save();render();window.scrollTo(0,0)}else if(el.id==='langSelect'){state.lang=el.value;save();render()}else if(el.id==='days'){planOptions.days=Number(el.value)}else if(el.id==='budget'){planOptions.budget=el.value}});document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='searchForm')handle('searchSubmit');if(e.target.id==='profileForm')handle('saveProfile');if(e.target.id==='storyForm')handle('saveStory')});modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update().catch(()=>{})).catch(()=>{});}
 if(typeof document!=='undefined')initialize();
+
+// Animate only pixels within the original water and lantern regions; the underlying photos remain unchanged.
+function bindCityMotion(){
+ const media=matchMedia('(prefers-reduced-motion: reduce)');
+ const slides=[...app.querySelectorAll('.city-slide')];
+ const scenes=slides.map(slide=>({slide,canvas:slide.querySelector('.city-motion'),img:slide.querySelector('.slide-art img'),city:slide.dataset.slideId})).filter(s=>s.canvas).map(s=>({...s,ctx:s.canvas.getContext('2d')}));
+ const water=[[0,.564],[1,.563],[1,.596],[.925,.596],[.882,.635],[.865,.65],[.78,.676],[.694,.684],[.667,.709],[.707,.73],[.64,.752],[.608,.795],[.572,.838],[.551,.875],[.443,.908],[.403,.955],[.358,1],[0,1]];
+ const lamps=[{x:.491,y:.629,r:.083,phase:.2},{x:.591,y:.672,r:.065,phase:2.4},{x:.619,y:.691,r:.041,phase:4.7}];
+ const wave=(c,img,t,w,h)=>{
+  c.save();c.beginPath();water.forEach(([x,y],i)=>i?c.lineTo(x*w,y*h):c.moveTo(x*w,y*h));c.closePath();c.clip();
+  // Each thin strip of water moves independently. Bridges, banks and foreground leaves are excluded by the mask.
+  c.globalAlpha=.88;
+  for(let y=Math.floor(h*.55);y<h;y+=5){
+   const depth=(y/h-.55)/.45,shift=(Math.sin(y*.075-t*1.65)+.5*Math.sin(y*.147+t*1.15))*(.55+depth*1.55);
+   c.drawImage(img,3,y,w-6,Math.min(5,h-y),3+shift,y,w-6,Math.min(5,h-y));
+  }
+  c.globalAlpha=1;
+  c.restore();
+ };
+ const glow=(c,t,w,h)=>{
+  for (const {x,y,r,phase} of lamps){
+   const strength=.55+.23*Math.sin(t*2.7+phase)+.12*Math.sin(t*4.1+phase*2)+.08*Math.sin(t*6.4+phase);
+   const cx=x*w,cy=y*h,rad=r*w,light=c.createRadialGradient(cx,cy,0,cx,cy,rad);
+   light.addColorStop(0,'rgba(255,235,170,'+(.34*strength)+')');
+   light.addColorStop(.24,'rgba(255,171,67,'+(.23*strength)+')');
+   light.addColorStop(.65,'rgba(255,143,45,'+(.07*strength)+')');
+   light.addColorStop(1,'rgba(255,133,33,0)');
+   c.fillStyle=light;c.fillRect(cx-rad,cy-rad,rad*2,rad*2);
+  }
+ };
+ let last=0;
+ function frame(now){
+  if(!scenes.some(s=>s.canvas.isConnected))return;
+  if(now-last>=40){
+   last=now;
+   for(const {slide,canvas,img,ctx,city} of scenes){
+    if(!ctx||slide.getAttribute('aria-hidden')==='true'||!img.complete||!img.naturalWidth)continue;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    if(media.matches||document.hidden)continue;
+    if(city==='ahvaz')wave(ctx,img,now/1000,canvas.width,canvas.height);
+    else if(city==='yazd')glow(ctx,now/1000,canvas.width,canvas.height);
+   }
+  }
+  requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+}

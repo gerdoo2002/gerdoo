@@ -1,0 +1,9 @@
+const fs=require('node:fs'),crypto=require('node:crypto');
+const files=['app.js','style.css','manifest.webmanifest','gerdoo-arabic-bold.woff','gerdoo-arabic-regular.woff',...fs.readdirSync('assets').sort().map(f=>'assets/'+f)];
+const hash=crypto.createHash('sha256');for(const f of files){hash.update(f);hash.update(fs.readFileSync(f))}
+const build=hash.digest('hex').slice(0,12);
+for(const f of ['index.html','sw.js']){
+ let src=fs.readFileSync(f,'utf8').replace(/(style\.css|app\.js)\?v=[\w-]+/g,'$1?v='+build).replace(/const VERSION='[^']+'/,"const VERSION='"+build+"'");
+ fs.writeFileSync(f,src);
+}
+console.log('Cache build:',build);
