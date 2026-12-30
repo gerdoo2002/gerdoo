@@ -1,5 +1,5 @@
 const fs=require('node:fs'),crypto=require('node:crypto');
-const files=['app.js','style.css','manifest.webmanifest','banner-trip.webp','banner-season.webp','banner-guide.webp','gerdoo-arabic-bold.woff','gerdoo-arabic-regular.woff',...fs.readdirSync('assets').sort().map(f=>'assets/'+f)];
+const files=['app.js','style.css','manifest.webmanifest','banner-trip.webp','banner-season.webp','banner-guide.webp','banner-trip-fa.webp','banner-season-fa.webp','banner-guide-fa.webp','hero-yazd-fa-wide.webp','hero-ahvaz-fa-wide.webp','hero-yazd-fa-mobile.webp','hero-ahvaz-fa-mobile.webp','gerdoo-arabic-bold.woff','gerdoo-arabic-regular.woff',...fs.readdirSync('assets').sort().map(f=>'assets/'+f)];
 const hash=crypto.createHash('sha256');for(const f of files){hash.update(f);hash.update(fs.readFileSync(f))}
 const build=hash.digest('hex').slice(0,12);
 for(const f of ['index.html','sw.js']){

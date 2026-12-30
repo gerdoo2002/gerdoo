@@ -304,3 +304,31 @@ html[dir=ltr] .home-action-row .home-travel-banner::before{background:linear-gra
  .home-action-row .guide-banner>img{object-position:center 37%}
  html[lang=fa] .home-action-row .home-travel-banner{--label-height:clamp(20px,5.7vw,24px)}
 }
+
+/* Persian lettering is authored within the artwork, not layered over it.
+   Keep the translated label available to assistive technology and the button semantics. */
+html[lang=fa] .home-action-row .home-travel-banner::before{display:none}
+html[lang=fa] .home-action-row .home-travel-banner>img{object-position:center}
+html[lang=fa] .home-action-row .home-travel-banner>span{
+ position:absolute!important;width:1px!important;height:1px!important;max-width:1px!important;
+ padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0);
+ clip-path:inset(50%);white-space:nowrap!important;border:0!important;
+}
+html[lang=fa] .home-action-row .home-travel-banner>span::after{display:none!important;content:none!important}
+
+/* Completed hero artwork includes the actual Persian calligraphy and short subtitle.
+   Desktop and mobile images have independently art-directed framing. */
+.hero.hero-lettered{min-height:0;height:auto;aspect-ratio:3/1}
+.hero.hero-lettered::after{display:none}
+.hero.hero-lettered .hero-picture{position:absolute;inset:0;width:100%;height:100%}
+.hero.hero-lettered .hero-picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero.hero-lettered .hero-inner{
+ position:absolute!important;width:1px!important;height:1px!important;padding:0!important;
+ margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0);clip-path:inset(50%);
+ white-space:nowrap;border:0;
+}
+.hero.hero-lettered .hero-inner h1::after{display:none!important;content:none!important}
+@media(max-width:600px){
+ .hero.hero-lettered{min-height:0;aspect-ratio:4/3}
+ .hero.hero-lettered .hero-picture img{object-position:center}
+}
