@@ -1,1 +1,1 @@
-{"name":"gerdoo","version":"0.2.0","private":true,"description":"Trilingual static travel PWA for Yazd and Ahvaz","scripts":{"start":"python3 -m http.server 8000","check":"node --check app.js && node --check sw.js","stamp":"node stamp-build.cjs"}}
+{"name":"gerdoo","version":"0.2.0","private":true,"description":"Trilingual static travel PWA for Yazd and Ahvaz","scripts":{"start":"python3 -m http.server 8000","check":"node --check app.js && node --check sw.js"}}

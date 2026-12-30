@@ -47,9 +47,8 @@ function changePage(page){state.page=page;state.search='';state.filter='all';sav
 function onboardingCarousel(type,items){
  const isLanguage=type==='language';
  const labels=state.lang==='en'?['Previous','Next','Select','Swipe to explore']:state.lang==='ar'?['السابق','التالي','اختيار','مرّر للاستكشاف']:['قبلی','بعدی','انتخاب','برای دیدن گزینه‌های دیگر ورق بزن'];
- return '<div class="onboard-carousel"><div class="onboard-track" tabindex="0" aria-label="'+esc(isLanguage?t('changeLanguage'):labels[3])+'" dir="ltr">'+items.map((r,i)=>'<article class="onboard-slide '+type+'-slide" data-slide-id="'+r.id+'" style="--slide-accent:'+r.color+'"><div class="slide-art"><img src="'+r.img+'" alt="" '+(i===0?'fetchpriority="high"':'loading="lazy"')+'>'+(isLanguage?'':'<canvas class="city-motion" width="768" height="1024" aria-hidden="true"></canvas>')+'<div class="slide-shade"></div></div><div class="slide-content" dir="'+(r.dir|| (state.lang==='en'?'ltr':'rtl'))+'"><p class="slide-kicker">'+esc(r.prompt||t('cityTitle'))+'</p>'+(isLanguage?'':'<h2 lang="'+(r.lang||state.lang)+'">'+esc(r.title)+'</h2>')+(r.desc?'<p>'+esc(r.desc)+'</p>':'')+'<button class="slide-select" data-act="'+type+'Start" data-arg="'+r.id+'">'+esc(isLanguage?r.title:(r.select||labels[2]))+'</button></div></article>').join('')+'</div><div class="carousel-controls" dir="ltr"><button class="carousel-arrow" data-slide-move="-1" aria-label="'+labels[0]+'">‹</button><div class="carousel-dots">'+items.map((r,i)=>'<button class="carousel-dot '+(i===0?'active':'')+'" data-slide-index="'+i+'" aria-label="'+esc(r.title)+'" aria-current="'+(i===0?'true':'false')+'"></button>').join('')+'</div><button class="carousel-arrow" data-slide-move="1" aria-label="'+labels[1]+'">›</button></div>'+(isLanguage?'':'<p class="swipe-hint">'+labels[3]+'</p>')+'</div>'
+ return '<div class="onboard-carousel"><div class="onboard-track" tabindex="0" aria-label="'+esc(isLanguage?t('changeLanguage'):labels[3])+'" dir="ltr">'+items.map((r,i)=>'<article class="onboard-slide '+type+'-slide" style="--slide-accent:'+r.color+'"><div class="slide-art"><img src="'+r.img+'" alt="" '+(i===0?'fetchpriority="high"':'loading="lazy"')+'><div class="slide-shade"></div></div><div class="slide-content" dir="'+(r.dir|| (state.lang==='en'?'ltr':'rtl'))+'"><p class="slide-kicker">'+esc(r.prompt||t('cityTitle'))+'</p>'+(isLanguage?'':'<h2 lang="'+(r.lang||state.lang)+'">'+esc(r.title)+'</h2>')+(r.desc?'<p>'+esc(r.desc)+'</p>':'')+'<button class="slide-select" data-act="'+type+'Start" data-arg="'+r.id+'">'+esc(isLanguage?r.title:(r.select||labels[2]))+'</button></div></article>').join('')+'</div><div class="carousel-controls" dir="ltr"><button class="carousel-arrow" data-slide-move="-1" aria-label="'+labels[0]+'">‹</button><div class="carousel-dots">'+items.map((r,i)=>'<button class="carousel-dot '+(i===0?'active':'')+'" data-slide-index="'+i+'" aria-label="'+esc(r.title)+'" aria-current="'+(i===0?'true':'false')+'"></button>').join('')+'</div><button class="carousel-arrow" data-slide-move="1" aria-label="'+labels[1]+'">›</button></div>'+(isLanguage?'':'<p class="swipe-hint">'+labels[3]+'</p>')+'</div>'
 }
-let releaseCarousel=()=>{};
 function bindCarousel(){
  const track=app.querySelector('.onboard-track');if(!track)return;
  const slides=[...track.children],dots=[...app.querySelectorAll('.carousel-dot')],arrows=[...app.querySelectorAll('.carousel-arrow')];
@@ -59,7 +58,7 @@ function bindCarousel(){
  const update=()=>{const i=current();dots.forEach((d,j)=>{d.classList.toggle('active',i===j);d.setAttribute('aria-current',String(i===j))});slides.forEach((slide,j)=>{slide.setAttribute('aria-hidden',String(!allVisible()&&i!==j));const select=slide.querySelector('.slide-select');if(select)select.tabIndex=allVisible()||i===j?0:-1});arrows[0].disabled=i===0;arrows[1].disabled=i===slides.length-1};
  const go=i=>track.scrollTo({left:Math.min(slides.length-1,Math.max(0,i))*track.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  track.addEventListener('scroll',update,{passive:true});
- const resize=()=>{if(track.isConnected)update();else desktop.removeEventListener('change',resize)};desktop.addEventListener('change',resize);releaseCarousel=()=>desktop.removeEventListener('change',resize);
+ const resize=()=>{if(track.isConnected)update();else desktop.removeEventListener('change',resize)};desktop.addEventListener('change',resize);
  dots.forEach((d,j)=>d.addEventListener('click',()=>go(j)));arrows.forEach(a=>a.addEventListener('click',()=>go(current()+Number(a.dataset.slideMove))));
  track.addEventListener('keydown',e=>{if(!allVisible()&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();go(current()+(e.key==='ArrowRight'?1:-1))}});update();
 }
@@ -73,9 +72,9 @@ function onboarding(){
  if(state.step===2){content=onboardingCarousel('city',['yazd','ahvaz'].map(c=>({id:c,title:t(c),desc:t(c+'Line'),img:cityImg(c),color:c==='yazd'?'#65c5bd':'#f6a15f'})))}
  return '<div class="onboard fade '+(state.step===0?'first-entry immersive':state.step===2?'city-entry immersive':'')+'"><div class="onboard-top">'+brand()+'<div class="steps">'+[0,1,2].map(n=>'<span class="'+(n<=state.step?'active':'')+'"></span>').join('')+'</div></div>'+content+(state.step>0?'<button class="back" data-act="back">'+t('back')+'</button>':'')+'</div>';
 }
-function navMarkup(mobile=false){return nav.filter(n=>!mobile||n[0]!=='more').map(n=>'<button class="'+(mobile?'':'navbtn ') +(state.page===n[0]?'active':'')+'" data-act="page" data-arg="'+n[0]+'">'+(mobile?'<b aria-hidden="true">'+n[1]+'</b>':'')+t(n[0])+'</button>').join('')}
+function navMarkup(mobile=false){return nav.filter(n=>!mobile||n[0]!=='more').map(n=>'<button class="'+(mobile?'':'navbtn ') +(state.page===n[0]?'active':'')+'" data-act="page" data-arg="'+n[0]+'">'+(['home','explore','saved','passport'].includes(n[0])?'<img class="nav-art" alt="" src="assets/ui-'+n[0]+'.webp">':(mobile?'<b aria-hidden="true">'+n[1]+'</b>':''))+t(n[0])+'</button>').join('')}
 function header(){return '<header class="topbar"><div class="wrap"><button data-act="page" data-arg="home" aria-label="'+t('home')+'">'+brand()+'</button><nav aria-label="'+t('view')+'">'+navMarkup()+'</nav><div class="controls"><select id="citySelect" aria-label="'+t('changeCity')+'">'+['yazd','ahvaz'].map(c=>'<option value="'+c+'" '+(state.city===c?'selected':'')+'>'+t(c)+'</option>').join('')+'</select><select id="langSelect" aria-label="'+t('changeLanguage')+'">'+[['fa','فارسی'],['en','EN'],['ar','عربي']].map(c=>'<option value="'+c[0]+'" '+(state.lang===c[0]?'selected':'')+'>'+c[1]+'</option>').join('')+'</select><button class="icon" data-act="modeOpen" aria-label="'+t('mode')+'">◐</button><button class="icon" data-act="page" data-arg="more" aria-label="'+t('more')+'">◎</button></div></div></header>'}
-function categoryButtons(){return '<div class="categories">'+CATS.map(c=>'<button class="category '+(state.filter===c[0]?'active':'')+'" data-act="filter" data-arg="'+c[0]+'"><span class="glyph" aria-hidden="true">'+c[1]+'</span>'+t(c[0])+'</button>').join('')+'</div>'}
+function categoryButtons(){return '<div class="categories">'+CATS.map(c=>'<button class="category '+(state.filter===c[0]?'active':'')+'" data-act="filter" data-arg="'+c[0]+'"><img class="category-art" alt="" src="assets/ui-'+c[0]+'.webp">'+t(c[0])+'</button>').join('')+'</div>'}
 function searchbox(embedded=false){return '<form class="search" id="searchForm" '+(embedded?'style="margin:0 0 18px;max-width:none"':'')+'><span aria-hidden="true" style="font-size:23px;padding-inline-start:8px">⌕</span><input id="query" name="query" type="search" aria-label="'+t('search')+'" placeholder="'+t('search')+'" value="'+esc(state.search)+'">'+button(t('searchBtn'),'searchSubmit')+'</form>'}
 function placeCard(p){let is=state.saved.includes(p.id);return '<article class="place-card"><button class="place-image" data-act="detail" data-arg="'+p.id+'" aria-label="'+esc(get(p.nom))+'"><img src="'+img(p)+'" alt="" loading="lazy"><span class="photo-label">'+t('illustration')+'</span></button><button class="heart '+(is?'saved':'')+'" data-act="favorite" data-arg="'+p.id+'" aria-label="'+t('saved')+'" aria-pressed="'+is+'">'+(is?'♥':'♡')+'</button><div class="place-info"><span class="tag">'+t(p.cat)+'</span><h3>'+esc(get(p.nom))+'</h3><p>'+esc(get(p.desc))+'</p><div class="actions">'+button(t('details'),'detail',p.id,'secondary')+'<a class="icon" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q)+'" aria-label="'+t('route')+'">⌖</a></div></div></article>'}
 function cards(list){return list.length?'<div class="cards">'+list.map(placeCard).join('')+'</div>':empty('noResults','tryAgain')}
@@ -98,7 +97,7 @@ function storiesPage(){const stories=state.stories.filter(s=>s.city===state.city
 function more(){return '<div class="page-head"><h1 style="font-size:2rem">'+t('more')+'</h1></div><div class="panel"><h2>'+esc(state.profile?.name||t('guestStatus'))+'</h2><p>'+t(state.profile?'localAccount':'guestStatus')+'</p><p class="notice">'+t('localProfile')+'</p>'+button(t('editProfile'),'profileOpen')+(state.profile?' '+button(t('signOut'),'signOut','','secondary'):'')+'</div><div class="tiles">'+feature('stories','storiesSub','storiesBtn','storiesOpen','▤')+feature('passportFeature','passportSub','passportBtn','passportOpen','✺')+feature('bookings','serviceSub','serviceBtn','servicesOpen','▧')+'</div>'}
 function seasonPage(){return '<div class="page-head"><h1 style="font-size:2rem">'+t('season')+'</h1></div><div class="panel"><h2>'+t(state.city)+'</h2><p>'+t(state.city==='yazd'?'seasonY':'seasonA')+'</p><div class="chips">'+['spring','summer','autumn','winter'].map(k=>'<button class="chip '+(state.season===k?'active':'')+'" data-act="season" data-arg="'+k+'">'+t(k)+'</button>').join('')+'</div></div>'+cards(cityList().filter(p=>state.season==='summer'?p.cat!=='nature':true))}
 function services(){return '<div class="page-head"><h1 style="font-size:2rem">'+t('bookings')+'</h1></div>'+empty('noOffers','noOffersSub')+'<div class="notice">'+t('serviceSub')+'</div>'}
-function render(){releaseCarousel();releaseCarousel=()=>{};cls();if(!app)return;if(state.step<3){app.innerHTML=onboarding();bindCarousel();if(state.step===2)bindCityMotion();return}const pages={home,explore,planner,saved:favorites,passport,more,stories:storiesPage,season:seasonPage,services};app.innerHTML=header()+'<main class="wrap fade">'+(pages[state.page]||home)()+'</main><footer class="footer"><div class="wrap">'+t('sourceNote')+'</div></footer><nav class="mobile-nav">'+navMarkup(true)+'</nav>'+guideButton()}
+function render(){cls();if(!app)return;if(state.step<3){app.innerHTML=onboarding();bindCarousel();animateCities();return}const pages={home,explore,planner,saved:favorites,passport,more,stories:storiesPage,season:seasonPage,services};app.innerHTML=header()+'<main class="wrap fade">'+(pages[state.page]||home)()+'</main><footer class="footer"><div class="wrap">'+t('sourceNote')+'</div></footer><nav class="mobile-nav">'+navMarkup(true)+'</nav>'+guideButton()}
 function openDialog(html){modal.innerHTML='<div class="dialog-inner">'+html+'</div>';if(!modal.open)modal.showModal()}
 function dialogTop(title){return '<div class="dialog-top"><h2>'+esc(title)+'</h2><button class="icon" data-act="close" aria-label="'+t('close')+'">×</button></div>'}
 function detail(id){const p=byId(id);if(!p)return;openDialog(dialogTop(get(p.nom))+'<img class="dialog-photo" src="'+img(p)+'" alt="'+t('illustration')+'"><p>'+esc(get(p.desc))+'</p><p class="fineprint">'+t('illustration')+'</p><div class="notice"><b>'+t('practical')+'</b><p>'+t('practicalText')+'</p></div>'+mapLink(p)+' '+button(state.visited.includes(id)?t('unvisit'):t('visited'),'visit',id)+' '+button(state.saved.includes(id)?'♥ '+t('saved'):'♡ '+t('saved'),'favorite',id,'secondary')+'<p class="fineprint"><a href="'+p.src+'" target="_blank" rel="noopener noreferrer">'+t('source')+' ↗</a></p>');modal.dataset.detail=id}
@@ -143,49 +142,4 @@ function handle(act,arg){
 function initialize(){app=document.getElementById('app');modal=document.getElementById('modal');render();document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;e.preventDefault();handle(el.dataset.act,el.dataset.arg||'')});document.addEventListener('change',e=>{const el=e.target;if(el.id==='citySelect'){state.city=el.value;state.page='home';state.filter='all';state.search='';draftPlan=null;save();render();window.scrollTo(0,0)}else if(el.id==='langSelect'){state.lang=el.value;save();render()}else if(el.id==='days'){planOptions.days=Number(el.value)}else if(el.id==='budget'){planOptions.budget=el.value}});document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='searchForm')handle('searchSubmit');if(e.target.id==='profileForm')handle('saveProfile');if(e.target.id==='storyForm')handle('saveStory')});modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update().catch(()=>{})).catch(()=>{});}
 if(typeof document!=='undefined')initialize();
 
-// Animate only pixels within the original water and lantern regions; the underlying photos remain unchanged.
-function bindCityMotion(){
- const media=matchMedia('(prefers-reduced-motion: reduce)');
- const slides=[...app.querySelectorAll('.city-slide')];
- const scenes=slides.map(slide=>({slide,canvas:slide.querySelector('.city-motion'),img:slide.querySelector('.slide-art img'),city:slide.dataset.slideId})).filter(s=>s.canvas).map(s=>({...s,ctx:s.canvas.getContext('2d')}));
- const water=[[0,.564],[1,.563],[1,.596],[.925,.596],[.882,.635],[.865,.65],[.78,.676],[.694,.684],[.667,.709],[.707,.73],[.64,.752],[.608,.795],[.572,.838],[.551,.875],[.443,.908],[.403,.955],[.358,1],[0,1]];
- const lamps=[{x:.491,y:.629,r:.083,phase:.2},{x:.591,y:.672,r:.065,phase:2.4},{x:.619,y:.691,r:.041,phase:4.7}];
- const wave=(c,img,t,w,h)=>{
-  c.save();c.beginPath();water.forEach(([x,y],i)=>i?c.lineTo(x*w,y*h):c.moveTo(x*w,y*h));c.closePath();c.clip();
-  // Each thin strip of water moves independently. Bridges, banks and foreground leaves are excluded by the mask.
-  c.globalAlpha=.88;
-  for(let y=Math.floor(h*.55);y<h;y+=5){
-   const depth=(y/h-.55)/.45,shift=(Math.sin(y*.075-t*1.65)+.5*Math.sin(y*.147+t*1.15))*(.55+depth*1.55);
-   c.drawImage(img,3,y,w-6,Math.min(5,h-y),3+shift,y,w-6,Math.min(5,h-y));
-  }
-  c.globalAlpha=1;
-  c.restore();
- };
- const glow=(c,t,w,h)=>{
-  for (const {x,y,r,phase} of lamps){
-   const strength=.55+.23*Math.sin(t*2.7+phase)+.12*Math.sin(t*4.1+phase*2)+.08*Math.sin(t*6.4+phase);
-   const cx=x*w,cy=y*h,rad=r*w,light=c.createRadialGradient(cx,cy,0,cx,cy,rad);
-   light.addColorStop(0,'rgba(255,235,170,'+(.34*strength)+')');
-   light.addColorStop(.24,'rgba(255,171,67,'+(.23*strength)+')');
-   light.addColorStop(.65,'rgba(255,143,45,'+(.07*strength)+')');
-   light.addColorStop(1,'rgba(255,133,33,0)');
-   c.fillStyle=light;c.fillRect(cx-rad,cy-rad,rad*2,rad*2);
-  }
- };
- let last=0;
- function frame(now){
-  if(!scenes.some(s=>s.canvas.isConnected))return;
-  if(now-last>=40){
-   last=now;
-   for(const {slide,canvas,img,ctx,city} of scenes){
-    if(!ctx||slide.getAttribute('aria-hidden')==='true'||!img.complete||!img.naturalWidth)continue;
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    if(media.matches||document.hidden)continue;
-    if(city==='ahvaz')wave(ctx,img,now/1000,canvas.width,canvas.height);
-    else if(city==='yazd')glow(ctx,now/1000,canvas.width,canvas.height);
-   }
-  }
-  requestAnimationFrame(frame);
- }
- requestAnimationFrame(frame);
-}
+function animateCities(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.querySelectorAll('.city-slide .slide-art').forEach((art,i)=>{const img=art.querySelector('img');const canvas=document.createElement('canvas');canvas.className='city-motion';canvas.width=768;canvas.height=1024;art.insertBefore(canvas,art.querySelector('.slide-shade'));const ctx=canvas.getContext('2d');let last=0;function frame(t){if(!canvas.isConnected)return;requestAnimationFrame(frame);if(!img.complete||!img.naturalWidth||t-last<50)return;last=t;ctx.clearRect(0,0,768,1024);if(i===1){ctx.save();ctx.beginPath();ctx.moveTo(0,580);ctx.lineTo(768,580);ctx.lineTo(768,610);ctx.lineTo(490,790);ctx.lineTo(340,1024);ctx.lineTo(0,1024);ctx.closePath();ctx.clip();for(let y=580;y<1024;y+=3){let dx=Math.sin(y*.09+t*.002)*1.8+Math.sin(y*.031-t*.0014)*1.4;ctx.drawImage(img,0,y,768,3,dx,y,768,3)}ctx.restore()}else{for(const [x,y,r] of [[402,681,46],[455,687,27],[370,640,22],[625,423,23],[113,390,20]]){let a=.09+.07*Math.sin(t*.003+x)+.04*Math.sin(t*.009+y);let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,185,65,${Math.max(0,a)})`);g.addColorStop(1,'rgba(255,165,40,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}}}requestAnimationFrame(frame)})}
