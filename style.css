@@ -152,3 +152,13 @@ body[data-city=ahvaz] .home-travel-banner.season-banner{background:linear-gradie
 .home-action-row .guide-copy .button{font-size:.73rem;min-height:38px;padding:5px 8px;white-space:normal;line-height:1.5}
 .home-action-row .guide-label{font-size:.74rem}
 }
+
+/* Approved cinematic hero imagery, separate from the original city picker art. */
+.home-photo-hero img{object-position:center 50%}
+.home-photo-hero:after{background:linear-gradient(90deg,#231810d9 0%,#23181055 47%,#23181000 100%)}
+[dir=rtl] .home-photo-hero:after{background:linear-gradient(270deg,#231810a8 0%,#23181038 43%,#23181000 76%)}
+.home-photo-hero .hero-inner{text-shadow:0 2px 8px #0009}
+@media(max-width:600px){
+.home-photo-hero img{object-position:40% center}
+.home-photo-hero:after,[dir=rtl] .home-photo-hero:after{background:linear-gradient(0deg,#21160ec9 0%,#21160e4a 66%,#21160e10 100%)}
+}
