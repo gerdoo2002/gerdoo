@@ -332,3 +332,42 @@ html[lang=fa] .home-action-row .home-travel-banner>span::after{display:none!impo
  .hero.hero-lettered{min-height:0;aspect-ratio:4/3}
  .hero.hero-lettered .hero-picture img{object-position:center}
 }
+
+/* City identity: exact approved brand hues, with tonal variants for legibility.
+   Scoped to the app after onboarding, so the language/city selection is untouched. */
+body[data-onboard=false][data-city=yazd]{
+ --city-cream:#F5E7D0;--city-turquoise:#82CEC8;--city-terracotta:#C47B56;
+ --bg:var(--city-cream);--surface:#fff9ef;--ink:#392c24;--muted:#705a49;
+ --line:#dfc5a8;--primary:#955135;--accent:var(--city-turquoise);
+ --gold:var(--city-terracotta);--soft:#d9efea;--hero:#955135;--shadow:0 8px 24px #80512b18;
+}
+body[data-onboard=false][data-city=ahvaz]{
+ --city-coral:#E97959;--city-gold:#F4C76A;--city-blue:#215A80;
+ --bg:#fff0da;--surface:#fff9ee;--ink:#352c2b;--muted:#72574d;
+ --line:#e7c7ae;--primary:var(--city-blue);--accent:var(--city-coral);
+ --gold:var(--city-gold);--soft:#fae0d2;--hero:var(--city-blue);--shadow:0 8px 24px #215a8014;
+}
+body[data-onboard=false][data-city=yazd][data-mode=dark]{--bg:#352a24;--surface:#45362e;--ink:#F5E7D0;--muted:#e2c5b3;--line:#705344;--primary:#82CEC8;--accent:#82CEC8;--soft:#345553;--hero:#955135}
+body[data-onboard=false][data-city=ahvaz][data-mode=dark]{--bg:#182c3a;--surface:#243e50;--ink:#fff0da;--muted:#e9c9b1;--line:#486476;--primary:#F4C76A;--accent:#E97959;--soft:#423e43;--hero:#215A80}
+@media(prefers-color-scheme:dark){
+ body[data-onboard=false][data-city=yazd][data-mode=auto]{--bg:#352a24;--surface:#45362e;--ink:#F5E7D0;--muted:#e2c5b3;--line:#705344;--primary:#82CEC8;--accent:#82CEC8;--soft:#345553;--hero:#955135}
+ body[data-onboard=false][data-city=ahvaz][data-mode=auto]{--bg:#182c3a;--surface:#243e50;--ink:#fff0da;--muted:#e9c9b1;--line:#486476;--primary:#F4C76A;--accent:#E97959;--soft:#423e43;--hero:#215A80}
+}
+/* Exact authored 2:1 banner art: no cropping, duplicated text, or distortion.
+   Smaller mobile cards and full-width local guide; equal desktop/tablet row. */
+html[lang=fa] .home-action-row .home-travel-banner{
+ aspect-ratio:2 / 1;height:auto;min-height:0;padding:0;
+ border-color:var(--line);background:var(--surface);
+}
+html[lang=fa] .home-action-row .home-travel-banner>img{
+ object-fit:contain;object-position:center;width:100%;height:100%;
+}
+html[lang=fa] .home-action-row .guide-banner{margin-top:9px}
+@media(min-width:740px){
+ html[lang=fa] .home-action-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px;align-items:stretch}
+ html[lang=fa] .home-action-row .home-travel-banners{display:contents}
+ html[lang=fa] .home-action-row .guide-banner{margin:0}
+}
+@media(max-width:600px){
+ html[lang=fa] .home-action-row .home-travel-banner{border-radius:17px}
+}
