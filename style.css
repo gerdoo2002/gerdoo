@@ -290,3 +290,17 @@ html[dir=ltr] .home-action-row .home-travel-banner::before{background:linear-gra
  html[dir=ltr] .home-action-row .guide-banner{justify-content:flex-end}
  html[dir=ltr] .home-action-row .guide-banner::before{background:linear-gradient(270deg,#fff5ddc9,transparent 66%)}
 }
+
+/* Compact landscape cards on phones. Keep desktop dimensions untouched. */
+@media(max-width:600px){
+ .home-action-row .home-travel-banner{
+  height:clamp(94px,28vw,124px);min-height:0;padding:8px 7px;
+  border-radius:17px;align-items:flex-start;
+ }
+ .home-action-row .home-travel-banner>img{object-position:36% center}
+ .home-action-row .guide-banner{
+  height:clamp(105px,29vw,132px);margin-top:9px;align-items:center;padding:8px 6%;
+ }
+ .home-action-row .guide-banner>img{object-position:center 37%}
+ html[lang=fa] .home-action-row .home-travel-banner{--label-height:clamp(20px,5.7vw,24px)}
+}
