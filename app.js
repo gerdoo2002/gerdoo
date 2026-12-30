@@ -61,9 +61,9 @@ function bindCarousel(){
 function onboarding(){
  let content='';
  if(state.step===0){content=onboardingCarousel('language',[
- {id:'fa',title:'فارسی',prompt:'زبان سفر رو انتخاب کن',select:'انتخاب فارسی',lang:'fa',dir:'rtl',img:'assets/person-0.webp',color:'#b8a370'},
- {id:'en',title:'English',prompt:'Choose your travel language',select:'Continue in English',lang:'en',dir:'ltr',img:'assets/person-1.webp',color:'#83a9bf'},
- {id:'ar',title:'العربية',prompt:'اختر لغة رحلتك',select:'المتابعة بالعربية',lang:'ar',dir:'rtl',img:'assets/person-2.webp',color:'#c99677'}])}
+ {id:'fa',title:'فارسی',prompt:'زبان سفر رو انتخاب کن',select:'انتخاب فارسی',lang:'fa',dir:'rtl',img:'assets/language-fa-v7.webp',color:'#b8a370'},
+ {id:'en',title:'English',prompt:'Choose your travel language',select:'Continue in English',lang:'en',dir:'ltr',img:'assets/language-en-v7.webp',color:'#83a9bf'},
+ {id:'ar',title:'العربية',prompt:'اختر لغة رحلتك',select:'المتابعة بالعربية',lang:'ar',dir:'rtl',img:'assets/language-ar-v7.webp',color:'#c99677'}])}
  if(state.step===1){content='<div class="onboard-title"><h1>'+t('entry')+'</h1><p>'+t('entrySub')+'</p></div><div class="entry-grid"><div class="entry-card"><span class="entry-symbol" aria-hidden="true">◈</span><h2>'+t('guest')+'</h2><p>'+t('guestSub')+'</p>'+button(t('start'),'guest','','full')+'</div><div class="entry-card"><span class="entry-symbol" aria-hidden="true">✺</span><h2>'+t('profile')+'</h2><p>'+t('profileSub')+'</p>'+button(t('create'),'profileOpen','','full secondary')+'</div></div>'}
  if(state.step===2){content=onboardingCarousel('city',['yazd','ahvaz'].map(c=>({id:c,title:t(c),desc:t(c+'Line'),img:cityImg(c),color:c==='yazd'?'#65c5bd':'#f6a15f'})))}
  return '<div class="onboard fade '+(state.step===0?'first-entry immersive':state.step===2?'immersive':'')+'"><div class="onboard-top">'+brand()+'<div class="steps">'+[0,1,2].map(n=>'<span class="'+(n<=state.step?'active':'')+'"></span>').join('')+'</div></div>'+content+(state.step>0?'<button class="back" data-act="back">'+t('back')+'</button>':'')+'</div>';
