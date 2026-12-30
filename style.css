@@ -86,3 +86,11 @@ body[data-onboard=true] .immersive .onboard-top{position:absolute;top:0;left:0;r
 body[data-onboard=true] .immersive .back{position:absolute;top:calc(76px + env(safe-area-inset-top));inset-inline-start:22px;z-index:6;margin:0;color:#fff;background:#1417198e;backdrop-filter:blur(10px);border:1px solid #ffffff3b;border-radius:999px;padding:4px 17px;font-size:.82rem}
 @media(min-width:700px){.immersive .language-slide .slide-art img{object-position:center 24%}.immersive .slide-content{width:440px;bottom:28px}.immersive .carousel-controls{bottom:53px}.immersive .swipe-hint{bottom:33px}body[data-onboard=true] .immersive .onboard-top{padding:25px 38px 0}}
 @media(max-height:570px){.immersive .slide-content{padding:10px 14px 74px;border-radius:19px}.immersive .slide-content h2{font-size:1.65rem}.immersive .slide-select{min-height:44px;margin-top:8px}.immersive .carousel-controls{bottom:calc(34px + env(safe-area-inset-bottom))}.immersive .carousel-arrow{width:39px;height:39px;min-height:39px}.immersive .slide-content p:not(.slide-kicker){line-height:1.4}}
+
+/* Language selection: native one-card touch scrolling, including gestures over the button. */
+.first-entry .onboard-track{scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;touch-action:pan-x pinch-zoom}
+.first-entry .onboard-slide{scroll-snap-align:start;scroll-snap-stop:always}
+.first-entry .slide-content .slide-kicker{font-size:clamp(1.05rem,3.8vw,1.3rem);font-weight:700;margin:0}
+.first-entry .carousel-controls{pointer-events:none}
+.first-entry .carousel-controls button{pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.first-entry .onboard-track{scroll-behavior:auto}}
