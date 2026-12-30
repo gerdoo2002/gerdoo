@@ -1,6 +1,6 @@
-const VERSION='9';
+const VERSION='9398eeb393aa';
 const CACHE='gerdoo-v'+VERSION+'-warm1';
-const ASSETS=['./index.html','./style.css?v=9-warm1','./app.js?v=9-warm1','./gerdoo-arabic-regular.woff','./gerdoo-arabic-bold.woff','./manifest.webmanifest','./assets/icon.png',...['fa','en','ar'].map(lang=>'./assets/language-'+lang+'-v7.webp'),...Array.from({length:2},(_,i)=>'./assets/guide-'+i+'.webp'),...Array.from({length:2},(_,i)=>'./assets/city-'+i+'.webp'),...Array.from({length:8},(_,i)=>'./assets/place-'+i+'.webp')];
+const ASSETS=['./index.html','./style.css?v=9398eeb393aa','./app.js?v=9398eeb393aa','./gerdoo-arabic-regular.woff','./gerdoo-arabic-bold.woff','./manifest.webmanifest','./assets/icon.png',...['fa','en','ar'].map(lang=>'./assets/language-'+lang+'-v7.webp'),...Array.from({length:2},(_,i)=>'./assets/guide-'+i+'.webp'),...Array.from({length:2},(_,i)=>'./assets/city-'+i+'.webp'),...Array.from({length:8},(_,i)=>'./assets/place-'+i+'.webp')];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE&&(k.startsWith('gerdou-')||k.startsWith('gerdoo-'))).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
