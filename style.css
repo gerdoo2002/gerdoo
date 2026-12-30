@@ -58,3 +58,31 @@ body[data-onboard=true] .back{margin-top:14px;color:#d4cbbd}
  @keyframes gerdoo-enter{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:translateY(0)}}
  @keyframes gerdoo-reveal{from{opacity:0;transform:translateY(24px) scale(.965);filter:brightness(.65)}to{opacity:1;transform:translateY(0) scale(1);filter:brightness(1)}}
 }
+
+/* Edge-to-edge photography and a frosted selection surface. */
+@font-face{font-family:"Gerdoo Sans";src:url("gerdoo-arabic-regular.woff") format("woff");font-style:normal;font-weight:400 500;font-display:swap}
+@font-face{font-family:"Gerdoo Sans";src:url("gerdoo-arabic-bold.woff") format("woff");font-style:normal;font-weight:600 900;font-display:swap}
+body{font-family:"Gerdoo Sans",Arial,sans-serif}
+html[lang=fa] h1,html[lang=fa] h2,html[lang=ar] h1,html[lang=ar] h2,.immersive .slide-content h2{letter-spacing:0}
+body[data-onboard=true] .onboard.immersive{position:relative;width:100%;max-width:none;height:100dvh;min-height:100svh;margin:0;padding:0;overflow:hidden;isolation:isolate;background:#151515}
+.immersive .onboard-carousel{position:absolute;inset:0;width:100%;height:100%;margin:0;animation:none!important}
+.immersive .onboard-track{height:100%;width:100%;border-radius:0;box-shadow:none;touch-action:pan-x;overscroll-behavior:contain}
+.immersive .onboard-slide{height:100%;min-height:0;border-radius:0;overflow:hidden}
+.immersive .slide-art img{width:100%;height:100%;object-fit:cover;filter:none;background:none;object-position:center 40%}
+.immersive .language-slide .slide-art img{object-position:center 31%}
+.immersive .city-slide .slide-art img{object-position:center}
+.immersive .slide-shade{background:linear-gradient(180deg,#131514a8 0%,#11111109 22%,#08090900 51%,#090a0d4f 75%,#08090bd9 100%);box-shadow:none}
+body[data-onboard=true] .immersive .onboard-top{position:absolute;top:0;left:0;right:0;z-index:5;pointer-events:none;padding:calc(18px + env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) 0;width:100%;color:#fff;filter:drop-shadow(0 2px 6px #0008)}
+.immersive .onboard-top .steps span{background:#ffffff49}
+.immersive .onboard-top .steps span.active{background:#fff1d8}
+.immersive .slide-content{left:50%;right:auto;transform:translateX(-50%);width:min(calc(100% - 32px),440px);bottom:calc(14px + env(safe-area-inset-bottom));padding:20px 20px 88px;border-radius:26px;background:rgba(20,23,25,.61);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(19px) saturate(1.15);-webkit-backdrop-filter:blur(19px) saturate(1.15);box-shadow:0 12px 50px #0005;text-align:center;z-index:2}
+.immersive .slide-content .slide-kicker{font-size:.87rem;font-weight:500;line-height:1.55;color:#f5ece0;margin:0 0 2px}
+.immersive .slide-content h2{font-size:clamp(2rem,7vw,2.65rem);line-height:1.35;color:#fff;text-shadow:none;margin:0}
+.immersive .slide-content p:not(.slide-kicker){font-size:.88rem;line-height:1.65;color:#f0ede7;margin:5px 0 0}
+.immersive .slide-select{width:100%;min-height:52px;margin:12px auto 0;border-radius:14px;background:var(--slide-accent);color:#171717;border:0;box-shadow:none}
+.immersive .carousel-controls{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(39px + env(safe-area-inset-bottom));width:min(calc(100% - 76px),354px);z-index:4;margin:0;gap:12px}
+.immersive .carousel-arrow{width:44px;height:44px;min-height:44px;background:#ffffff0d;font-family:Arial,sans-serif;font-size:1.7rem;color:#fff;border-color:#ffffff30}
+.immersive .swipe-hint{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));margin:0;z-index:3;font-size:.69rem;color:#f1ece2;pointer-events:none;text-shadow:0 1px 5px #000}
+body[data-onboard=true] .immersive .back{position:absolute;top:calc(76px + env(safe-area-inset-top));inset-inline-start:22px;z-index:6;margin:0;color:#fff;background:#1417198e;backdrop-filter:blur(10px);border:1px solid #ffffff3b;border-radius:999px;padding:4px 17px;font-size:.82rem}
+@media(min-width:700px){.immersive .language-slide .slide-art img{object-position:center 24%}.immersive .slide-content{width:440px;bottom:28px}.immersive .carousel-controls{bottom:53px}.immersive .swipe-hint{bottom:33px}body[data-onboard=true] .immersive .onboard-top{padding:25px 38px 0}}
+@media(max-height:570px){.immersive .slide-content{padding:10px 14px 74px;border-radius:19px}.immersive .slide-content h2{font-size:1.65rem}.immersive .slide-select{min-height:44px;margin-top:8px}.immersive .carousel-controls{bottom:calc(34px + env(safe-area-inset-bottom))}.immersive .carousel-arrow{width:39px;height:39px;min-height:39px}.immersive .slide-content p:not(.slide-kicker){line-height:1.4}}
