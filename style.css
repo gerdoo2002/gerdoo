@@ -162,3 +162,45 @@ body[data-city=ahvaz] .home-travel-banner.season-banner{background:linear-gradie
 .home-photo-hero img{object-position:40% center}
 .home-photo-hero:after,[dir=rtl] .home-photo-hero:after{background:linear-gradient(0deg,#21160ec9 0%,#21160e4a 66%,#21160e10 100%)}
 }
+
+
+/* Gerdoo hand-lettered travel-journal treatments. No additional typeface assets. */
+body:not([data-onboard=true]){--letter:#795035;--letter-accent:#286c68;--letter-paper:#fff6e7;font-size:17px;line-height:1.85}
+body:not([data-onboard=true])[data-city=ahvaz]{--letter:#994c37;--letter-accent:#276b69}
+body:not([data-onboard=true])[data-mode=dark]{--letter:#f6cf9c;--letter-accent:#a8d7cb;--letter-paper:#47362b}
+@media(prefers-color-scheme:dark){body:not([data-onboard=true])[data-mode=auto]{--letter:#f6cf9c;--letter-accent:#a8d7cb;--letter-paper:#47362b}}
+/* Large expressive headings: compact rounded lettering and a slight drawn angle. */
+h1,h2,h3{font-family:inherit;font-weight:800;letter-spacing:0;line-height:1.5}
+body:not([data-onboard=true]) h1:not(.hero h1),body:not([data-onboard=true]) h2,body:not([data-onboard=true]) h3{color:var(--letter);-webkit-text-stroke:.16px currentColor;paint-order:stroke fill}
+html[dir=rtl] .hero h1{transform:rotate(-1.35deg) skewX(-4deg);transform-origin:right center}
+html[dir=ltr] .hero h1{transform:rotate(-1.35deg);transform-origin:left center}
+.hero h1{font-size:clamp(2.6rem,4.8vw,4.65rem);font-weight:800;line-height:1.42;text-shadow:0 3px 0 #34231788,0 5px 15px #0008;-webkit-text-stroke:.36px currentColor;paint-order:stroke fill}
+.hero .eyebrow{color:#ffe1ae;font-weight:650;font-size:.93rem;letter-spacing:0}
+.hero-inner p{font-weight:500;line-height:1.9;font-size:clamp(.95rem,1.1vw,1.1rem)}
+/* Illustrated cards and labels get a separate, playful treatment without changing their icons. */
+.home-travel-banner span{display:inline-block;font-weight:800;letter-spacing:0;line-height:1.62;transform:rotate(-2deg);text-shadow:0 1px 0 #fff8;-webkit-text-stroke:.32px currentColor;paint-order:stroke fill}
+.trip-banner span{color:#70452e}.season-banner span{color:#2d6257;transform:rotate(1.5deg)}
+.guide-label{font-weight:700;color:var(--letter-accent);font-size:.87rem;letter-spacing:0}
+.guide-copy h2{transform:rotate(-.65deg);transform-origin:50% 50%;font-weight:800}
+.guide-copy p{line-height:1.85}
+.section-head h2,.page-head h1{display:inline-block;position:relative;padding-bottom:5px}
+.section-head h2::after,.page-head h1::after{content:"";display:block;position:absolute;bottom:0;inset-inline-start:0;width:clamp(38px,22%,82px);height:5px;border-radius:70% 30% 55% 40%;background:var(--gold);opacity:.8;transform:rotate(-2deg)}
+/* Small interface labels remain readable but feel less rigid. */
+.navbtn,.mobile-nav button,.category,.button,.chip,.slide-select{font-weight:700;letter-spacing:0;line-height:1.55;-webkit-text-stroke:.12px currentColor;paint-order:stroke fill}
+.category{color:var(--letter);font-size:.97rem}
+.category:nth-child(2n){color:var(--letter-accent)}
+.topbar .navbtn,.mobile-nav button{color:var(--letter)}
+.topbar .navbtn.active,.mobile-nav button.active{color:var(--letter-accent)}
+.search input,.field input,.field textarea,select{letter-spacing:0;line-height:1.65}
+.place-info p,.panel p,.notice,.fineprint,.footer{line-height:1.85}
+.onboard-title h1,.slide-content h2{font-weight:800;-webkit-text-stroke:.24px currentColor;paint-order:stroke fill}
+.slide-select,.entry-card .button{font-weight:800;letter-spacing:0}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] h3,html[lang=en] .home-travel-banner span{letter-spacing:-.035em}
+@media(max-width:600px){
+.hero h1{font-size:clamp(2.05rem,7.8vw,2.7rem);line-height:1.5}
+.hero .eyebrow{font-size:.82rem}
+.home-travel-banner span{font-size:clamp(.9rem,3.6vw,1.1rem);line-height:1.6}
+.category{font-size:.86rem}
+.mobile-nav button{font-size:.76rem}
+}
+@media(prefers-reduced-motion:reduce){.hero h1,.home-travel-banner span,.guide-copy h2{transform:none}}
