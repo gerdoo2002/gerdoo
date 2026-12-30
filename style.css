@@ -221,3 +221,72 @@ html[lang=fa] .season-banner span::after{height:var(--label-height);max-width:no
 html[lang=fa] .home-travel-banner{--label-height:clamp(23px,6.5vw,29px)}
 }
 }
+
+/* Full-bleed storybook travel banners; all three share the same optical title sizing. */
+.home-action-row .home-travel-banner{
+ position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;
+ justify-content:flex-start;min-width:0;width:100%;height:clamp(180px,17vw,216px);
+ min-height:0;padding:20px 5%;border:1px solid #bca584;border-radius:24px;
+ background:#f5e6cd;box-shadow:var(--shadow);text-align:start;gap:0;
+}
+.home-action-row .home-travel-banner>img{
+ position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;
+ object-fit:cover;object-position:center;mix-blend-mode:normal;border-radius:0;z-index:-2;
+}
+.home-action-row .home-travel-banner::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(270deg,#fff3d9b3 0%,#fff3d94a 32%,transparent 62%);
+}
+html[dir=ltr] .home-action-row .home-travel-banner::before{
+ background:linear-gradient(90deg,#fff3d9b3 0%,#fff3d94a 32%,transparent 62%);
+}
+.home-action-row .home-travel-banner>span{
+ position:relative;display:block;flex:0 0 50%;width:50%;max-width:50%;min-width:0;
+ margin:0;line-height:1.45;font-weight:800;text-align:center;color:#573420;
+}
+.home-action-row .season-banner>span{color:#244d43}
+.home-action-row .guide-banner>span{color:#234f56}
+.home-action-row .guide-banner{margin-top:12px}
+.home-action-row .home-travel-banner:hover{transform:translateY(-3px);box-shadow:0 12px 25px #583b292b}
+.home-action-row .home-travel-banner:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+@supports(mask-image:url("")){
+ html[lang=fa] .home-action-row .home-travel-banner>span{font-size:0;line-height:0}
+ html[lang=fa] .home-action-row .home-travel-banner>span::after{
+  content:"";display:block;background:currentColor;width:100%;max-width:none;
+  height:var(--label-height);aspect-ratio:auto;mask-position:center;mask-repeat:no-repeat;mask-size:contain;
+  -webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain;
+ }
+ html[lang=fa] .home-action-row .home-travel-banner{--label-height:clamp(24px,2.75vw,35px)}
+ html[lang=fa] .home-action-row .guide-banner>span::after{mask-image:var(--letter-guide);-webkit-mask-image:var(--letter-guide)}
+}
+@media(min-width:900px) and (hover:hover) and (pointer:fine){
+ .home-action-row .guide-banner{margin:0}
+}
+@media(max-width:899px){
+ .home-action-row .home-travel-banner{height:clamp(166px,25vw,205px)}
+ .home-action-row .guide-banner{height:clamp(155px,27vw,205px)}
+}
+@media(max-width:600px){
+ .home-action-row .home-travel-banner{height:clamp(146px,45vw,205px);padding:12px 8px;align-items:flex-start;justify-content:center}
+ .home-action-row .home-travel-banner>img{object-position:34% center}
+ .home-action-row .home-travel-banner::before,html[dir=ltr] .home-action-row .home-travel-banner::before{
+  background:linear-gradient(180deg,#fff5ddd9,#fff5dd50 31%,transparent 55%);
+ }
+ .home-action-row .home-travel-banner>span{flex:none;width:100%;max-width:100%;text-align:center}
+ .home-action-row .guide-banner{height:clamp(135px,38vw,190px);padding:12px 6%;align-items:center;justify-content:flex-start}
+ .home-action-row .guide-banner>img{object-position:center}
+ .home-action-row .guide-banner>span{width:48%;max-width:48%}
+ .home-action-row .guide-banner::before{background:linear-gradient(270deg,#fff5ddc9,transparent 66%)}
+ html[dir=ltr] .home-action-row .guide-banner::before{background:linear-gradient(90deg,#fff5ddc9,transparent 66%)}
+ html[lang=fa] .home-action-row .home-travel-banner{--label-height:clamp(24px,6.8vw,30px)}
+}
+@media(prefers-reduced-motion:reduce){.home-action-row .home-travel-banner{transition:none;transform:none}}
+/* Keep the lettering over the deliberately open right side in all languages. */
+html[dir=ltr] .home-action-row .home-travel-banner{justify-content:flex-end}
+html[dir=ltr] .home-action-row .home-travel-banner::before{background:linear-gradient(270deg,#fff3d9b3,#fff3d94a 32%,transparent 62%)}
+@media(max-width:600px){
+ html[dir=ltr] .home-action-row .home-travel-banner{justify-content:center}
+ html[dir=ltr] .home-action-row .home-travel-banner::before{background:linear-gradient(180deg,#fff5ddd9,#fff5dd50 31%,transparent 55%)}
+ html[dir=ltr] .home-action-row .guide-banner{justify-content:flex-end}
+ html[dir=ltr] .home-action-row .guide-banner::before{background:linear-gradient(270deg,#fff5ddc9,transparent 66%)}
+}
