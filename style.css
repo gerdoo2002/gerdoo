@@ -136,3 +136,19 @@ body[data-city=ahvaz] .home-travel-banner.season-banner{background:linear-gradie
 .account-art:after{content:'';position:absolute;left:16%;bottom:7%;width:68%;height:43%;border-radius:55% 55% 22% 22%;background:linear-gradient(145deg,#74b1a2,#246d6b 75%);border:1px solid #255956;box-shadow:0 1px 3px #77513655}
 @media(max-width:600px){.home-travel-banners{gap:9px;margin-top:17px}.home-travel-banner{min-height:142px;padding:10px 6px;flex-direction:column;justify-content:center;gap:3px;border-radius:19px;text-align:center}.home-travel-banner span{font-size:clamp(.9rem,3.6vw,1.1rem)}.home-travel-banner img{width:86px;order:-1;border-radius:15px}.mobile-nav button{min-width:0}}
 @media(prefers-reduced-motion:reduce){.home-travel-banner{transition:none}}
+
+/* Desktop: equal-width travel actions and local guide in a single row. Mobile keeps its established arrangement. */
+@media(min-width:900px) and (hover:hover) and (pointer:fine){
+.home-action-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px;align-items:stretch}
+.home-action-row .home-travel-banners{display:contents}
+.home-action-row .home-travel-banner{min-height:216px;padding:18px 17px;gap:8px;align-items:center}
+.home-action-row .home-travel-banner span{font-size:clamp(1.1rem,1.7vw,1.6rem)}
+.home-action-row .home-travel-banner img{width:clamp(85px,10vw,124px)}
+.home-action-row .guide-panel{margin:0;min-width:0;min-height:216px;padding:14px;gap:11px;align-items:center}
+.home-action-row .guide-photo{flex:0 0 clamp(68px,7vw,100px);height:150px;border-radius:17px}
+.home-action-row .guide-copy{min-width:0}
+.home-action-row .guide-copy h2{font-size:clamp(.98rem,1.35vw,1.25rem);margin:4px 0}
+.home-action-row .guide-copy p{font-size:.78rem;line-height:1.65;margin-bottom:8px}
+.home-action-row .guide-copy .button{font-size:.73rem;min-height:38px;padding:5px 8px;white-space:normal;line-height:1.5}
+.home-action-row .guide-label{font-size:.74rem}
+}
