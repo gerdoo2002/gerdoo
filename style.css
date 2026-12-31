@@ -343,9 +343,9 @@ body[data-onboard=false][data-city=yazd]{
 }
 body[data-onboard=false][data-city=ahvaz]{
  --city-coral:#E97959;--city-gold:#F4C76A;--city-blue:#215A80;
- --bg:#fff0da;--surface:#fff9ee;--ink:#352c2b;--muted:#72574d;
- --line:#e7c7ae;--primary:var(--city-blue);--accent:var(--city-coral);
- --gold:var(--city-gold);--soft:#fae0d2;--hero:var(--city-blue);--shadow:0 8px 24px #215a8014;
+ --bg:#F8C8B7;--surface:#fff0e8;--ink:#352c2b;--muted:#72574d;
+ --line:#E8A18B;--primary:var(--city-blue);--accent:var(--city-coral);
+ --gold:var(--city-gold);--soft:#F4C76A;--hero:var(--city-blue);--shadow:0 8px 24px #215a8014;
 }
 body[data-onboard=false][data-city=yazd][data-mode=dark]{--bg:#352a24;--surface:#45362e;--ink:#F5E7D0;--muted:#e2c5b3;--line:#705344;--primary:#82CEC8;--accent:#82CEC8;--soft:#345553;--hero:#955135}
 body[data-onboard=false][data-city=ahvaz][data-mode=dark]{--bg:#182c3a;--surface:#243e50;--ink:#fff0da;--muted:#e9c9b1;--line:#486476;--primary:#F4C76A;--accent:#E97959;--soft:#423e43;--hero:#215A80}
@@ -586,8 +586,8 @@ body[data-city="ahvaz"][data-mode="dark"] .detail-actions .place-action{backgrou
 /* Cream and terracotta against Yazd turquoise; gold, coral and Karun blue in Ahvaz. */
 body[data-city="yazd"] .detail-actions .place-action{background:#f5e7d0;color:#8b462f;border-color:#c89476}
 body[data-city="yazd"] .detail-actions .place-action:hover,body[data-city="yazd"] .detail-actions .place-action.is-selected{background:#ecd0b5;color:#753920;border-color:#b87650}
-body[data-city="ahvaz"] .detail-actions .place-action{background:#F4C76a;color:#234c70;border-color:#dca45d}
-body[data-city="ahvaz"] .detail-actions .place-action:hover,body[data-city="ahvaz"] .detail-actions .place-action.is-selected{background:#f6d2b7;color:#823c2c;border-color:#e97959}
+body[data-city="ahvaz"] .detail-actions .place-action{background:#D9E8F2;color:#215A80;border-color:#94B5CC}
+body[data-city="ahvaz"] .detail-actions .place-action:hover,body[data-city="ahvaz"] .detail-actions .place-action.is-selected{background:#B9D4E6;color:#215A80;border-color:#6D9AB8}
 body[data-city="yazd"][data-mode="dark"] .detail-actions .place-action{background:#5b3b2c;color:#ffe5c7;border-color:#c89476}
-body[data-city="ahvaz"][data-mode="dark"] .detail-actions .place-action{background:#234c70;color:#f4c76a;border-color:#dca45d}
-@media(prefers-color-scheme:dark){body[data-city="yazd"][data-mode="auto"] .detail-actions .place-action{background:#5b3b2c;color:#ffe5c7;border-color:#c89476}body[data-city="ahvaz"][data-mode="auto"] .detail-actions .place-action{background:#234c70;color:#f4c76a;border-color:#dca45d}}
+body[data-city="ahvaz"][data-mode="dark"] .detail-actions .place-action{background:#244B65;color:#D9E8F2;border-color:#6D9AB8}
+@media(prefers-color-scheme:dark){body[data-city="yazd"][data-mode="auto"] .detail-actions .place-action{background:#5b3b2c;color:#ffe5c7;border-color:#c89476}body[data-city="ahvaz"][data-mode="auto"] .detail-actions .place-action{background:#244B65;color:#D9E8F2;border-color:#6D9AB8}}
