@@ -1,0 +1,153 @@
+/* Tiny, opt-out motion that runs only once per navigation. */
+(() => {
+'use strict';
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+const label={fa:'گردو را به نشان بالای صفحه برگردان',en:'Send Gerdoo back to the logo',ar:'أعد گردو إلى الشعار أعلى الصفحة'};
+const actions={home:'run',explore:'hop',place:'peek',saved:'pause',passport:'hop',more:'peek',stories:'pause',planner:'run',season:'hop',services:'peek'};
+let lastKey='',button=null,motion=null,returning=false,pending=false,schedule=null,generation=0;
+const muted=()=>document.hidden||reduced.matches||!!document.querySelector('#modal[open]');
+function clear(){
+ generation++;clearTimeout(schedule);schedule=null;pending=false;returning=false;
+ if(motion){motion.cancel();motion=null}
+ if(button){button.remove();button=null}
+}
+function intersects(a,b){return a.x<b.right&&a.x+a.w>b.left&&a.y<b.bottom&&a.y+a.h>b.top}
+function visibleRect(el){const r=el.getBoundingClientRect();return r.width&&r.height&&r.right>0&&r.left<innerWidth&&r.bottom>0&&r.top<innerHeight?r:null}
+function safeTrack(action){
+ const main=document.querySelector('main.wrap'),bar=document.querySelector('.topbar'),logo=document.querySelector('.topbar .mark');
+ if(!main||!bar||!logo)return null;
+ const mr=main.getBoundingClientRect(),hr=bar.getBoundingClientRect();
+ const size=innerWidth<=620?36:42;
+ const maxDistance=innerWidth<=620?220:340;
+ const nav=document.querySelector('.mobile-nav'),nr=nav&&getComputedStyle(nav).display!=='none'?visibleRect(nav):null;
+ const limit=Math.min(innerHeight-12,nr?nr.top-8:innerHeight-12);
+ const cards='.card,.discovery-card,.gerdoo-saved-card,.gerdoo-profile-hero,.gerdoo-passport-cover,.gerdoo-saved-hero,.gerdoo-memory-link,.home-travel-banner,.panel,.detail-intro,.hero,article';
+ const obstacles=[];
+ for(const el of document.querySelectorAll('#app :is(button,a,input,textarea,select,summary,label,img,p,h1,h2,h3,h4,small,svg,[role="button"],'+cards+')')){
+  if(getComputedStyle(el).visibility==='hidden')continue;
+  const r=visibleRect(el);if(r)obstacles.push(r);
+ }
+ // Actual edge peeks: the sprite begins behind the upper edge of a real card,
+ // then reveals only the portion that fits in the verified empty strip above it.
+ if(action==='peek'){
+  let best=null;
+  for(const el of main.querySelectorAll(cards)){
+   const r=visibleRect(el);if(!r||r.width<size+22||r.top<hr.bottom+24||r.top>limit-8)continue;
+   const edge=r.top-1;
+   for(const reveal of [size-5,Math.round(size*.76),Math.round(size*.62)]){
+    if(edge-reveal-3<hr.bottom)continue;
+    for(const x of [r.left+12,r.right-size-12,r.left+(r.width-size)/2]){
+     if(x<5||x+size>innerWidth-5)continue;
+     const strip={x:x-3,y:edge-reveal-2,w:size+6,h:reveal+2};
+     if(obstacles.some(o=>intersects(strip,o)))continue;
+     const score=reveal*5-(edge-hr.bottom)*.07;
+     if(!best||score>best.score)best={x,y:edge-reveal,edge,reveal,size,d:0,score};
+    }
+   }
+  }
+  if(best)return best;
+ }
+ // Search measured whitespace across the full page, preferring longer tracks.
+ // For every possible row the forbidden horizontal intervals are expanded for
+ // the sprite's box, so even its entire interpolated run stays clear of content.
+ const candidates=[],keys=new Set();
+ const add=(x,y,w,kind)=>{if(w<size+6||y<2||y+size+9>=limit)return;const k=[Math.round(x),Math.round(y),Math.round(w)].join(',');if(!keys.has(k)){keys.add(k);candidates.push({x,y,w,kind})}};
+ const left=Math.max(3,mr.left-8),right=Math.min(innerWidth-3,mr.right+8);
+ const y=Math.max(hr.bottom+18,85),lineLeft=Math.max(5,mr.left+8),lineRight=Math.min(innerWidth-5,mr.right-8);
+ add(4,y,left-8,'gutter');add(right,y,innerWidth-right-4,'gutter');
+ for(const heading of main.querySelectorAll('.page-head,.section-head,.gerdoo-inline-head,.discovery-back')){
+  const r=visibleRect(heading);if(r&&r.top>=hr.bottom&&r.height>=size-2)add(r.left+2,r.top+(r.height-size)/2,r.width-4,'heading');
+ }
+ const lower=Math.min(limit,Math.max(hr.bottom+250,innerHeight*.88));
+ const addRow=yy=>{if(yy>=hr.bottom+8&&yy+size+9<lower)add(lineLeft,yy,lineRight-lineLeft,'space')};
+ // Position rows immediately before/after actual element edges as well as sampling
+ // regularly; this finds narrow section gaps that an arbitrary grid would miss.
+ for(const r of obstacles){addRow(Math.ceil(r.bottom+8));addRow(Math.floor(r.top-size-6))}
+ for(let yy=Math.ceil(hr.bottom+9);yy+size+9<lower;yy+=18)addRow(yy);
+ add(6,Math.max(5,hr.top+(hr.height-size)/2),innerWidth-12,'header');
+ let best=null;
+ for(const c of candidates){
+  const start=Math.max(4,c.x),end=Math.min(innerWidth-4,c.x+c.w)-size-4;
+  if(end-start<6)continue;
+  const top=c.y-8,bottom=c.y+size+6;
+  const blocked=obstacles.filter(r=>r.top<bottom&&r.bottom>top)
+   .map(r=>[Math.max(start,r.left-size-4),Math.min(end,r.right+4)])
+   .filter(r=>r[1]>r[0]).sort((a,b)=>a[0]-b[0]);
+  let cursor=start;
+  const consider=(lo,hi)=>{
+   const d=Math.min(maxDistance,hi-lo);if(d<6)return;
+   const score=d+(c.kind==='heading'?16:c.kind==='space'?12:c.kind==='header'?-20:0)-Math.max(0,c.y-hr.bottom)*.045;
+   if(!best||score>best.score)best={x:lo+Math.max(0,(hi-lo-d)/2),y:c.y,d,size,score};
+  };
+  for(const [lo,hi] of blocked){if(lo>cursor)consider(cursor,lo);cursor=Math.max(cursor,hi)}
+  if(cursor<end)consider(cursor,end);
+ }
+ return best;
+}
+const position=(x,y,scale=1,rotate=0)=>'translate3d('+x+'px,'+y+'px,0) scale('+scale+') rotate('+rotate+'deg)';
+const frame=(x,y,opacity=1,scale=1,rotate=0,offset)=>({transform:position(x,y,scale,rotate),opacity,...(offset===undefined?{}:{offset})});
+function keyframes(track,action){
+ if(action==='peek'&&track.edge!==undefined){
+  const peekFrame=(rise,opacity,offset)=>({...frame(track.x,track.edge-rise,opacity,1,0,offset),clipPath:'inset(0 0 '+(track.size-rise)+'px 0)'});
+  const n=track.reveal;
+  return [peekFrame(0,0,0),peekFrame(0,1,.08),peekFrame(n,1,.30),peekFrame(n-3,1,.46),peekFrame(n,1,.63),peekFrame(n,1,.78),peekFrame(0,1,.94),peekFrame(0,0,1)];
+ }
+ let {x,y,d}=track;
+ if(document.documentElement.dir==='rtl'){x+=d;d=-d}
+ const m=x+d/2,end=x+d;
+ if(action==='hop')return [frame(x,y,0,.8,0,0),frame(x,y,1,1,0,.12),frame(m,y-6,1,1,4,.36),frame(m,y,1,1,-2,.50),frame(end,y-5,1,1,-4,.68),frame(end,y,1,1,0,.88),frame(end,y,0,.8,0,1)];
+ if(action==='peek')return [frame(x,y+3,0,.75,-7,0),frame(x,y,1,1,-7,.22),frame(x,y,1,1,7,.43),frame(x,y,1,1,-3,.62),frame(x,y,1,1,0,.83),frame(x,y+4,0,.78,0,1)];
+ if(action==='pause')return [frame(x,y,0,.85,0,0),frame(m,y,1,1,0,.24),frame(m,y,1,1,-5,.44),frame(m,y,1,1,5,.62),frame(m,y,1,1,0,.84),frame(m,y,0,.85,0,1)];
+ return [frame(x,y,0,.85,0,0),frame(x,y,1,1,0,.12),frame(m,y,1,1,0,.55),frame(end,y,1,1,0,.84),frame(end,y,0,.85,0,1)];
+}
+function makeButton(){
+ const el=document.createElement('button');el.type='button';el.className='gerdoo-mascot-float';el.setAttribute('aria-label',label[document.documentElement.lang]||label.fa);
+ el.innerHTML='<span class="gerdoo-mascot-art" aria-hidden="true"><i class="gerdoo-mascot-left"></i><i class="gerdoo-mascot-right"></i><i class="gerdoo-mascot-torso"></i></span>';
+ el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();returnToLogo()});
+ // Freeze the moving target for keyboard focus; the ordinary button activates on Enter/Space.
+ el.addEventListener('focus',()=>{if(!returning&&motion){motion.pause();const time=motion.currentTime||0;if(time<500||time>2800)motion.currentTime=1600;el.dataset.trot='false'}});
+ el.addEventListener('blur',()=>{if(!returning&&motion&&motion.playState==='paused')motion.play()});
+ document.body.append(el);return el;
+}
+function returnToLogo(){
+ if(!button||returning||muted())return;
+ const logo=document.querySelector('.topbar .mark');if(!logo){clear();return}
+ const from=button.getBoundingClientRect(),target=logo.getBoundingClientRect(),currentClip=getComputedStyle(button).clipPath||'none';
+ if(!target.width||!target.height){clear();return}
+ returning=true;pending=false;
+ if(motion)motion.cancel();
+ const x=from.left,y=from.top,toX=target.left+(target.width-from.width)/2,toY=target.top+(target.height-from.height)/2;
+ button.style.pointerEvents='none';button.tabIndex=-1;button.dataset.trot='true';
+ if(document.activeElement===button)button.blur();
+ window.scrollTo({top:0,behavior:'smooth'});
+ const duration=Math.min(1100,Math.max(500,Math.hypot(toX-x,toY-y)*1.8));
+ motion=button.animate([{...frame(x,y,1,1,0,0),clipPath:currentClip==='none'?'inset(0px)':currentClip},{...frame(x+(toX-x)*.58,y+(toY-y)*.58-8,1,1,0,.55),clipPath:'inset(0px)'},{...frame(toX,toY,0,.42,0,1),clipPath:'inset(0px)'}],{duration,easing:'ease-in',fill:'both'});
+ motion.onfinish=clear;
+}
+function start(page,ticket){
+ if(ticket!==generation||!pending)return;
+ pending=false;if(muted()||!actions[page]||!Element.prototype.animate)return;
+ const track=safeTrack(actions[page]);if(!track)return;
+ button=makeButton();button.dataset.trot=actions[page]==='run'?'true':'false';
+ motion=button.animate(keyframes(track,actions[page]),{duration:actions[page]==='run'?3000:actions[page]==='peek'?3200:3600,easing:'ease-in-out',fill:'both'});
+ motion.onfinish=()=>{if(!returning)clear()};
+}
+function afterNavigation(page,key){
+ if(key===lastKey){if(button&&!returning)clear();return}lastKey=key;clear();
+ if(!actions[page]||muted())return;
+ // Navigation often resets the scroll immediately after render. Wait for that to settle.
+ pending=true;const ticket=generation;
+ schedule=setTimeout(()=>start(page,ticket),140);
+}
+function onScroll(){
+ if(returning)return;
+ if(button){clear();return}
+ if(pending){clearTimeout(schedule);const ticket=generation;const page=lastKey.split('|')[0];schedule=setTimeout(()=>start(page,ticket),140)}
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',()=>{if(button||pending)clear()},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clear()});
+document.addEventListener('toggle',()=>{if(muted()&&button&&!returning)clear()},true);
+reduced.addEventListener?.('change',()=>{if(reduced.matches)clear()});
+window.GerdooMascot={afterNavigation};
+})();

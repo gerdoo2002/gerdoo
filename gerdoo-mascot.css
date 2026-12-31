@@ -1,0 +1,17 @@
+/* A decorative, interactive character in measured free space; never in layout flow. */
+.gerdoo-mascot-float{position:fixed;top:0;left:0;width:42px;height:42px;border:0;padding:0;margin:0;z-index:12;background:transparent;color:var(--accent);opacity:0;isolation:isolate;cursor:pointer;touch-action:manipulation;will-change:transform,opacity;transform-origin:center;display:block}
+.gerdoo-mascot-float:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:50%}
+.gerdoo-mascot-float[hidden]{display:none}
+.gerdoo-mascot-float>*{pointer-events:none}
+.gerdoo-mascot-art{position:absolute;inset:0;transform-origin:50% 95%}
+.gerdoo-mascot-art>i{position:absolute;inset:0;background:url('gerdoo-brand-mark-v3.png') center/contain no-repeat;display:block}
+.gerdoo-mascot-torso{z-index:2;clip-path:polygon(0 0,100% 0,100% 77%,82% 75%,71% 80%,54% 85%,40% 83%,27% 77%,0 76%)}
+.gerdoo-mascot-left{z-index:1;clip-path:polygon(11% 70%,44% 76%,47% 100%,10% 100%);transform-origin:33% 80%}
+.gerdoo-mascot-right{z-index:1;clip-path:polygon(56% 76%,87% 70%,91% 100%,55% 100%);transform-origin:67% 80%}
+.gerdoo-mascot-float[data-trot="true"] .gerdoo-mascot-art{animation:gerdoo-mascot-trot .32s ease-in-out infinite}
+.gerdoo-mascot-float[data-trot="true"] .gerdoo-mascot-left{animation:gerdoo-mascot-step .24s ease-in-out infinite alternate}
+.gerdoo-mascot-float[data-trot="true"] .gerdoo-mascot-right{animation:gerdoo-mascot-step .24s ease-in-out infinite alternate-reverse}
+@keyframes gerdoo-mascot-trot{0%,100%{transform:translateY(1px) scale(1.025,.96) rotate(-3deg)}50%{transform:translateY(-4px) scale(.99,1.035) rotate(3deg)}}
+@keyframes gerdoo-mascot-step{from{transform:rotate(-18deg)}to{transform:rotate(20deg)}}
+@media(max-width:620px){.gerdoo-mascot-float{width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){.gerdoo-mascot-float{display:none}.gerdoo-mascot-art,.gerdoo-mascot-art>i{animation:none!important}}
