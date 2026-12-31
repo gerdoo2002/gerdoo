@@ -679,3 +679,26 @@ body[data-mode=dark] .gerdoo-saved-hero img,body[data-mode=dark] .gerdoo-profile
  .gerdoo-saved-grid{grid-template-columns:1fr;gap:10px}.gerdoo-saved-card{padding:9px;border-radius:17px}.gerdoo-saved-content{gap:9px}.gerdoo-saved-content img{width:83px;height:77px}.gerdoo-saved-heart{width:37px;height:37px}.gerdoo-saved-content p{font-size:.77rem}
  .gerdoo-saved-hero,.gerdoo-profile-hero{padding:12px 15px;gap:12px}.gerdoo-saved-hero img,.gerdoo-profile-hero img{width:68px;height:68px}.gerdoo-saved-hero h2,.gerdoo-profile-hero h2{font-size:1.15rem}
 }
+
+/* Owner-approved: breathing room below top navigation; no other page geometry changed. */
+body[data-onboard=false] main.wrap{padding-block-start:24px}
+@media(max-width:620px){body[data-onboard=false] main.wrap{padding-block-start:16px}}
+
+/* Transparent cutouts of the existing artwork, only in the bottom navigation. */
+.mobile-nav .nav-art{mask-position:center;mask-repeat:no-repeat;mask-size:contain;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain}
+.mobile-nav button[data-arg="home"] .nav-art{
+ --nav-cutout:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 140'%3E%3Cpath fill='white' d='M12 63 Q12 60 18 55 L70 16 Q81 8 90 16 L140 59 Q149 66 143 76 Q139 83 130 78 L130 123 Q130 135 119 135 L36 135 Q24 135 24 125 L24 78 Q17 85 12 78 Q7 71 12 63Z M124 4 Q132 2 131 13 L130 23 Q127 30 121 25 Q118 22 120 15Z M145 13 Q151 9 157 15 Q161 20 155 26 L146 34 Q140 39 137 32 Q136 28 145 13Z M155 43 L168 39 Q176 39 173 47 Q171 51 155 53 Q147 53 148 47Z'/%3E%3C/svg%3E");
+ mask-image:var(--nav-cutout);-webkit-mask-image:var(--nav-cutout)
+}
+.mobile-nav button[data-arg="saved"] .nav-art{
+ --nav-cutout:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 164 142'%3E%3Cpath fill='white' d='M73 43 C55 17 26 23 15 42 C-9 79 39 115 68 132 Q74 137 81 130 C109 110 142 80 133 52 C126 22 96 17 73 43Z M118 4 Q125 2 124 10 L122 17 Q117 21 114 16 L114 8Z M137 11 Q143 7 145 13 L140 22 Q133 28 131 22 Q130 18 137 11Z M147 32 L155 29 Q161 30 159 37 L149 42 Q143 42 142 37 Q142 34 147 32Z'/%3E%3C/svg%3E");
+ mask-image:var(--nav-cutout);-webkit-mask-image:var(--nav-cutout)
+}
+.mobile-nav button[data-arg="passport"] .nav-art{
+ --nav-cutout:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='white' d='M25 74 Q14 46 35 40 L158 15 Q184 12 189 35 L217 192 Q222 213 205 225 L77 244 Q47 249 45 230 L24 82Z M198 49 L205 35 Q211 28 218 35 Q223 40 217 48 L207 62 Q200 65 196 57Z M210 67 L225 59 Q234 56 237 63 Q241 70 233 75 L216 80 Q207 82 205 76Z M211 86 L227 90 Q235 94 231 101 Q228 106 217 101 L207 97 Q201 92 205 87Z'/%3E%3C/svg%3E");
+ mask-image:var(--nav-cutout);-webkit-mask-image:var(--nav-cutout)
+}
+.mobile-nav button[data-arg="more"] .nav-art{
+ --nav-cutout:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Ccircle fill='white' cx='121' cy='135.5' r='104'/%3E%3Cpath fill='white' d='M179 12 Q188 5 192 15 L188 33 Q184 42 176 37 Q171 34 175 22Z M210 24 Q217 17 223 25 Q227 31 220 39 L209 51 Q202 55 198 47 Q197 41 210 24Z M218 55 L233 49 Q241 48 243 56 Q244 63 235 67 L222 73 Q212 75 211 66 Q210 60 218 55Z'/%3E%3C/svg%3E");
+ mask-image:var(--nav-cutout);-webkit-mask-image:var(--nav-cutout)
+}
