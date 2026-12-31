@@ -371,3 +371,44 @@ html[lang=fa] .home-action-row .guide-banner{margin-top:9px}
 @media(max-width:600px){
  html[lang=fa] .home-action-row .home-travel-banner{border-radius:17px}
 }
+
+/* The three locales now use independent, fully lettered artwork.
+   Retain accessible button names but never draw duplicate text over images. */
+html .home-action-row .home-travel-banner{
+ aspect-ratio:2 / 1;height:auto;min-height:0;padding:0;border-color:var(--line);background:var(--surface);
+}
+html .home-action-row .home-travel-banner>img{
+ object-fit:contain;object-position:center;width:100%;height:100%;
+}
+html .home-action-row .home-travel-banner::before{display:none!important}
+html .home-action-row .home-travel-banner>span{
+ position:absolute!important;width:1px!important;height:1px!important;max-width:1px!important;
+ padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0);
+ clip-path:inset(50%);white-space:nowrap!important;border:0!important;
+}
+html .home-action-row .home-travel-banner>span::after{display:none!important;content:none!important}
+html .home-action-row .guide-banner{margin-top:9px}
+@media(min-width:740px){
+ html .home-action-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px;align-items:stretch}
+ html .home-action-row .home-travel-banners{display:contents}
+ html .home-action-row .guide-banner{margin:0}
+}
+@media(max-width:600px){html .home-action-row .home-travel-banner{border-radius:17px}}
+/* English reading order and text alignment; Persian and Arabic stay RTL. */
+html[lang=en],html[lang=en] body{direction:ltr;text-align:left}
+html[lang=en] :is(input,textarea,select,.page-head,.place-info,.guide-copy,.notice,.feature,.hero-inner){direction:ltr;text-align:left}
+html[lang=en] .hero.hero-lettered{direction:ltr}
+.nav-art.passport-art{width:34px;height:34px}
+.mobile-nav .nav-art.passport-art{width:40px;height:40px}
+
+/* Home experience icons sit freely on the city background, without card frames. */
+.home-action-row + .section .category,
+.home-action-row + .section .category.active,
+.home-action-row + .section .category:hover{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ border-radius:0;color:var(--ink);
+}
+.home-action-row + .section .category.active{color:var(--primary)}
+.home-action-row + .section .category-art{mix-blend-mode:multiply;border-radius:0}
+body[data-mode=dark] .home-action-row + .section .category-art{mix-blend-mode:normal;border-radius:17px}
+@media(prefers-color-scheme:dark){body[data-mode=auto] .home-action-row + .section .category-art{mix-blend-mode:normal;border-radius:17px}}
