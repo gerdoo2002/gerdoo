@@ -15,3 +15,8 @@
 @keyframes gerdoo-mascot-step{from{transform:rotate(-18deg)}to{transform:rotate(20deg)}}
 @media(max-width:620px){.gerdoo-mascot-float{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){.gerdoo-mascot-float{display:none}.gerdoo-mascot-art,.gerdoo-mascot-art>i{animation:none!important}}
+
+/* Head-first peeks from all four edges. Rotation stays within the square. */
+.gerdoo-mascot-float[data-peek="left"] .gerdoo-mascot-art{transform:rotate(-90deg);transform-origin:center}
+.gerdoo-mascot-float[data-peek="right"] .gerdoo-mascot-art{transform:rotate(90deg);transform-origin:center}
+.gerdoo-mascot-float[data-peek="bottom"] .gerdoo-mascot-art{transform:rotate(180deg);transform-origin:center}
