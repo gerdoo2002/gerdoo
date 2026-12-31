@@ -862,3 +862,49 @@ body[data-onboard=false] main.wrap{padding-block-end:122px}
  .gerdoo-seasonal .map-tag>span{font-size:10px}
  .gerdoo-seasonal .map-scene{top:30px}
 }
+
+/* Isfahan: same Gerdoo components, city-specific palette. */
+body[data-city=isfahan]{--bg:#f6f3e9;--surface:#fffdf7;--ink:#15394a;--muted:#657b7d;--line:#dcd8c6;--primary:#244B86;--accent:#179C9A;--soft:#e1f2eb;--gold:#EAD8AC;--hero:#244B86;--shadow:0 12px 42px #244B8616}
+body[data-city=isfahan][data-mode=dark]{--bg:#132630;--surface:#203944;--ink:#f7eddd;--muted:#b9d0ce;--line:#38535a;--primary:#85d8d2;--accent:#59c9c7;--soft:#25474d;--gold:#edc283;--shadow:0 12px 42px #0002}
+@media(prefers-color-scheme:dark){body[data-city=isfahan][data-mode=auto]{--bg:#132630;--surface:#203944;--ink:#f7eddd;--muted:#b9d0ce;--line:#38535a;--primary:#85d8d2;--accent:#59c9c7;--soft:#25474d;--gold:#edc283;--shadow:0 12px 42px #0002}}
+body[data-city=isfahan] .home-action-row .trip-banner{background:linear-gradient(135deg,#f4e7c9,#EAD8AC);border-color:#d0b37c}
+body[data-city=isfahan] .home-action-row .season-banner{background:linear-gradient(135deg,#e3f4eb,#9bd2cf);border-color:#85bcb8}
+body[data-city=isfahan] .home-action-row .guide-banner{background:linear-gradient(135deg,#e4f0f5,#aec7d8);border-color:#9dbac5}
+body[data-city=isfahan] .hero.hero-lettered+.search{margin-block-start:12px}
+body[data-city=isfahan]:has(.discovery-page){background:linear-gradient(160deg,#EAD8AC 0%,#d8e5dc 55%,#c2e4e1 100%) fixed;color:#15394a}
+body[data-city=isfahan] .discovery-page{--list-ink:#15394a;--list-muted:#4f686c;--list-accent:#244B86;--star:#91661f}
+body[data-city=isfahan] .detail-actions .place-action{background:#e4f1eb;color:#244B86;border-color:#91bcba}
+body[data-city=isfahan] .detail-actions .place-action:hover,body[data-city=isfahan] .detail-actions .place-action.is-selected{background:#c7e8e0;color:#244B86;border-color:#179C9A}
+body[data-city=isfahan][data-mode=dark]:has(.discovery-page){background:linear-gradient(160deg,#193c52,#173b3e) fixed;color:#f7eddd}
+body[data-city=isfahan][data-mode=dark] .discovery-page{--list-ink:#f7eddd;--list-muted:#b9d0ce;--list-accent:#85d8d2;--star:#edc283}
+body[data-city=isfahan][data-mode=dark] .detail-actions .place-action{background:#25474d;color:#dcf6ee;border-color:#5aa6a5}
+@media(prefers-color-scheme:dark){body[data-city=isfahan][data-mode=auto]:has(.discovery-page){background:linear-gradient(160deg,#193c52,#173b3e) fixed;color:#f7eddd}body[data-city=isfahan][data-mode=auto] .discovery-page{--list-ink:#f7eddd;--list-muted:#b9d0ce;--list-accent:#85d8d2;--star:#edc283}body[data-city=isfahan][data-mode=auto] .detail-actions .place-action{background:#25474d;color:#dcf6ee;border-color:#5aa6a5}}
+.gerdoo-seasonal .fantasy-map.isfahan{--land:#edf4e7;--paper:#EAD8AC;--trail:#179C9A;--pin:#244B86;background:radial-gradient(ellipse at 15% 14%,#f9e8b080 0%,transparent 25%),repeating-linear-gradient(25deg,transparent 0 30px,#244B8612 31px 32px),var(--land);border-color:#9fc1b3}
+.gerdoo-seasonal .isfahan .map-tag{background:#fffdf1;border-color:#9ab6b7}
+@media(min-width:900px) and (hover:hover) and (pointer:fine){body[data-onboard=true] .city-entry.immersive .onboard-track{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}body[data-onboard=true] .city-entry.immersive .onboard-slide{width:min(100%,calc((100dvh - 140px)*.75))}}
+
+/* Isfahan only: live, localized captions over original text-free artwork. */
+html:is([lang="en"],[lang="ar"]) body[data-city="isfahan"] .hero.hero-lettered .hero-inner{
+ position:absolute!important;inset:0 0 0 auto!important;width:39%!important;height:100%!important;max-width:none!important;
+ padding:0 3% 0 1%!important;margin:0!important;overflow:visible!important;clip:auto!important;clip-path:none!important;
+ white-space:normal!important;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center!important;
+ color:#244b86;text-shadow:none!important;z-index:2
+}
+body[data-city="isfahan"] .hero.hero-lettered .hero-inner h1{font-size:clamp(1.1rem,3.25vw,2.8rem);line-height:1.2;font-weight:850;margin:0 0 12px;color:#244b86;text-align:center!important}
+body[data-city="isfahan"] .hero.hero-lettered .hero-inner p{font-size:clamp(.7rem,1.5vw,1.25rem);line-height:1.4;color:#155c65;font-weight:700;margin:0;text-align:center!important}
+html body[data-city="isfahan"] .home-action-row .home-travel-banner>span{
+ position:absolute!important;inset:0 auto 0 2%!important;width:37%!important;max-width:none!important;height:100%!important;
+ padding:0 2%!important;margin:0!important;overflow:visible!important;clip:auto!important;clip-path:none!important;white-space:normal!important;
+ display:flex!important;align-items:center;justify-content:center;text-align:center;color:#244b86!important;background:transparent!important;
+ font-size:clamp(.65rem,1.6vw,1.35rem);line-height:1.25;font-weight:850;text-shadow:none!important;z-index:2
+}
+@media(max-width:600px){
+ html body[data-city="isfahan"] .hero.hero-lettered .hero-inner{
+ position:absolute!important;inset:auto 0 2% 0!important;width:100%!important;height:25%!important;max-width:none!important;
+ padding:0 8px!important;margin:0!important;overflow:visible!important;clip:auto!important;clip-path:none!important;white-space:normal!important;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center!important;text-shadow:none!important;z-index:2
+ }
+ body[data-city="isfahan"] .hero.hero-lettered .hero-inner h1{font-size:clamp(1.2rem,5.8vw,2rem);margin:0 0 5px}
+ body[data-city="isfahan"] .hero.hero-lettered .hero-inner p{font-size:clamp(.72rem,3.7vw,1.1rem)}
+ html body[data-city="isfahan"] .home-action-row .home-travel-banner>span{font-size:clamp(.58rem,2.7vw,.95rem);width:38%!important;padding:0 1%!important}
+}
