@@ -807,7 +807,7 @@ body[data-onboard=false] main.wrap{padding-block-end:122px}
 /* Purpose-specific transparent artwork; no navigation-icon duplication. */
 .gerdoo-saved-hero img.gerdoo-page-art,.gerdoo-passport-art img.gerdoo-page-art,.gerdoo-profile-page .gerdoo-profile-avatar:not(.uploaded){background:transparent;mix-blend-mode:normal!important;mask-image:none!important;-webkit-mask-image:none!important;border-radius:0!important}
 .gerdoo-passport-art img.gerdoo-page-art{transform:none;filter:drop-shadow(0 4px 6px #291a151b)}
-.mark{background:transparent url('gerdoo-brand-mark-v2.png') center/contain no-repeat;box-shadow:none}
+.mark{background:transparent url('gerdoo-brand-mark-v3.png') center/contain no-repeat;box-shadow:none}
 
 /* Personal settings: a compact, accessible segmented control rather than native dropdowns. */
 .gerdoo-settings-choice{display:grid;gap:7px}
