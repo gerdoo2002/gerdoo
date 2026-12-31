@@ -800,3 +800,8 @@ body[data-onboard=false] main.wrap{padding-block-start:24px}
 .gerdoo-profile-page .gerdoo-profile-name{min-width:0}
 .gerdoo-profile-page .gerdoo-profile-caption{overflow-wrap:anywhere}
 .gerdoo-personal-fold .gerdoo-profile-actions{margin-top:4px}
+
+/* Purpose-specific transparent artwork; no navigation-icon duplication. */
+.gerdoo-saved-hero img.gerdoo-page-art,.gerdoo-passport-art img.gerdoo-page-art,.gerdoo-profile-page .gerdoo-profile-avatar:not(.uploaded){background:transparent;mix-blend-mode:normal!important;mask-image:none!important;-webkit-mask-image:none!important;border-radius:0!important}
+.gerdoo-passport-art img.gerdoo-page-art{transform:none;filter:drop-shadow(0 4px 6px #291a151b)}
+.mark{background:transparent url('gerdoo-brand-mark-v2.png') center/contain no-repeat;box-shadow:none}
