@@ -892,12 +892,6 @@ html:is([lang="en"],[lang="ar"]) body[data-city="isfahan"] .hero.hero-lettered .
 }
 body[data-city="isfahan"] .hero.hero-lettered .hero-inner h1{font-size:clamp(1.1rem,3.25vw,2.8rem);line-height:1.2;font-weight:850;margin:0 0 12px;color:#244b86;text-align:center!important}
 body[data-city="isfahan"] .hero.hero-lettered .hero-inner p{font-size:clamp(.7rem,1.5vw,1.25rem);line-height:1.4;color:#155c65;font-weight:700;margin:0;text-align:center!important}
-html body[data-city="isfahan"] .home-action-row .home-travel-banner>span{
- position:absolute!important;inset:0 auto 0 2%!important;width:37%!important;max-width:none!important;height:100%!important;
- padding:0 2%!important;margin:0!important;overflow:visible!important;clip:auto!important;clip-path:none!important;white-space:normal!important;
- display:flex!important;align-items:center;justify-content:center;text-align:center;color:#244b86!important;background:transparent!important;
- font-size:clamp(.65rem,1.6vw,1.35rem);line-height:1.25;font-weight:850;text-shadow:none!important;z-index:2
-}
 @media(max-width:600px){
  html body[data-city="isfahan"] .hero.hero-lettered .hero-inner{
  position:absolute!important;inset:auto 0 2% 0!important;width:100%!important;height:25%!important;max-width:none!important;
@@ -906,5 +900,4 @@ html body[data-city="isfahan"] .home-action-row .home-travel-banner>span{
  }
  body[data-city="isfahan"] .hero.hero-lettered .hero-inner h1{font-size:clamp(1.2rem,5.8vw,2rem);margin:0 0 5px}
  body[data-city="isfahan"] .hero.hero-lettered .hero-inner p{font-size:clamp(.72rem,3.7vw,1.1rem)}
- html body[data-city="isfahan"] .home-action-row .home-travel-banner>span{font-size:clamp(.58rem,2.7vw,.95rem);width:38%!important;padding:0 1%!important}
 }
