@@ -790,3 +790,8 @@ body[data-onboard=false] main.wrap{padding-block-start:24px}
  .gerdoo-book-controls .button{font-size:.76rem;padding:8px;gap:4px}
 }
 @media(prefers-reduced-motion:reduce){.gerdoo-book-sheet,.gerdoo-inline-profile-editor,.gerdoo-settings-body,.gerdoo-memory-editor{animation:none!important}}
+
+/* Keep the last content fully scrollable above the fixed mobile navigation. */
+@media(max-width:980px){
+ body[data-onboard=false] main.wrap{padding-block-end:calc(104px + env(safe-area-inset-bottom,0px))}
+}
