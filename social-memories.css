@@ -1,0 +1,45 @@
+/* Gerdoo community: existing city palette and type, no changes to the rest of home. */
+.gerdoo-social-feed{margin-top:40px}
+.gerdoo-social-feed .section-head{align-items:flex-start;gap:12px;flex-wrap:wrap}
+.gerdoo-social-feed .section-head p{font-size:.85rem;color:var(--muted);margin:4px 0 0}
+.social-memory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.social-memory-card{margin:0;padding:18px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.social-person{display:flex;align-items:center;gap:10px;min-width:0}
+.social-person>div{min-width:0;flex:1;display:grid;gap:1px}
+.social-person strong{font-size:1rem;color:var(--ink);overflow-wrap:anywhere}
+.social-person time,.social-person small{color:var(--muted);font-size:.78rem}
+.social-avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:var(--soft);display:grid;place-items:center;color:var(--primary)}
+.social-memory-card h3{margin:0;font-size:1.12rem;color:var(--primary)}
+.social-story-body,.social-comment p{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);line-height:1.85;margin:0}
+.social-trip-photo,.social-private-photo{width:100%;max-height:360px;object-fit:contain;border-radius:15px;background:var(--soft);display:block}
+.social-private-photo{max-width:460px;margin:12px auto}
+.social-memory-actions{display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+.social-memory-actions button{display:inline-flex;align-items:center;gap:5px;font-weight:700;padding:8px;min-height:42px;color:var(--muted)}
+.social-memory-actions .social-like span:first-child{font-size:1.45rem;line-height:1}
+.social-memory-actions .liked{color:#b83e51}
+body[data-mode=dark] .social-memory-actions .liked{color:#ff9cab}
+.social-feed-empty,.social-feed-message{display:grid;place-items:center;text-align:center;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:20px;color:var(--muted)}
+.social-feed-empty img{width:82px;height:82px;object-fit:contain}
+.social-more{display:flex;justify-content:center;margin-top:16px}
+.social-memory-status,.social-photo-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.social-memory-status>span{font-size:.88rem;color:var(--muted)}
+.social-notebook-controls:not(:empty){background:var(--surface);border:1px solid var(--line);border-radius:18px;margin:18px 0;padding:14px}
+.social-photo-actions{justify-content:flex-start;margin:12px 0 6px}
+.social-file-label{position:relative;cursor:pointer}
+.social-file-label:has(input:disabled){opacity:.55;cursor:not-allowed}
+.social-file-label input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.social-file-label input:focus-visible{opacity:.2}
+.social-editor-photo{margin-top:12px}
+.social-editor-photo input[type=file]{width:100%}
+.social-publish-form{display:grid;gap:12px;margin-top:16px}
+.social-publish-form label{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:.92rem}
+.social-publish-form input[type=checkbox]{accent-color:var(--primary);width:20px;height:20px;flex:0 0 auto}
+.social-consent{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:12px}
+.social-public-preview .social-memory-card{box-shadow:none}
+.social-comment{padding:12px 0;border-bottom:1px solid var(--line)}
+.social-comment strong{color:var(--primary)}
+.social-comment button{font-size:.78rem;color:var(--muted);padding:8px 0}
+#gerdooMemoryCommentForm{margin-top:18px}
+.social-profile-note{margin:12px 0;padding-inline:3px}
+.gerdoo-admin-back{margin-bottom:14px}
+@media(max-width:680px){.social-memory-grid{grid-template-columns:1fr;gap:12px}.gerdoo-social-feed{margin-top:30px}.social-memory-card{padding:14px}.social-trip-photo{max-height:280px}.gerdoo-social-feed .section-head>.button{min-height:40px}.social-avatar{width:40px;height:40px}}
