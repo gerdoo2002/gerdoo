@@ -1,0 +1,21 @@
+.gerdoo-admin{display:grid;gap:14px;max-width:1000px;margin-inline:auto;color:var(--ink)}
+.gerdoo-admin h1,.gerdoo-admin h2,.gerdoo-admin h3{margin:0;color:var(--primary)}
+.gerdoo-admin h1{font-size:clamp(1.55rem,4vw,2.1rem)}
+.gerdoo-admin-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-block:15px 24px}
+.gerdoo-admin-tab{border:1px solid var(--line);border-radius:17px;background:var(--surface);padding:12px 6px;display:grid;gap:4px;place-items:center;text-align:center;font-size:.82rem;color:var(--muted);cursor:pointer}
+.gerdoo-admin-tab b{font-size:1.5rem;color:var(--primary)}
+.gerdoo-admin-tab.active{outline:2px solid var(--primary);outline-offset:-2px;color:var(--ink)}
+.gerdoo-admin-list-head,.gerdoo-admin-card-head,.gerdoo-admin-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.gerdoo-admin-list{display:grid;gap:12px}
+.gerdoo-admin-card{padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow);min-width:0}
+.gerdoo-admin-card p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+.gerdoo-admin-card-head{flex-wrap:wrap;color:var(--muted);margin-bottom:12px}
+.gerdoo-admin-card-head strong{color:var(--primary);overflow-wrap:anywhere}
+.gerdoo-admin-user-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.gerdoo-admin-user-stats span{display:grid;background:var(--soft);border-radius:10px;padding:8px;font-size:.79rem;text-align:center}
+.gerdoo-admin-user-stats b{font-size:1.2rem;color:var(--primary)}
+.gerdoo-admin-remove{margin-top:12px}
+.gerdoo-admin-photo{display:block;max-height:230px;width:auto;max-width:100%;border-radius:12px;object-fit:contain}
+.gerdoo-admin-stars{display:inline-block;color:var(--primary);font-weight:700;margin-top:8px}
+.gerdoo-admin-pagination{margin-top:16px;font-size:.85rem}
+@media(max-width:600px){.gerdoo-admin-tabs,.gerdoo-admin-user-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.gerdoo-admin-card{padding:12px}}

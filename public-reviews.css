@@ -1,0 +1,11 @@
+.gerdoo-public-review-list{margin-block:24px}
+.gerdoo-review-author{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.gerdoo-review-author img,.gerdoo-review-placeholder{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--soft);display:inline-grid;place-items:center}
+.gerdoo-review-author .review-stars{margin-inline-start:auto}
+.gerdoo-public-review-card{overflow-wrap:anywhere;white-space:pre-wrap}
+.gerdoo-review-consent{display:grid;gap:8px;border:1px solid var(--line);padding:12px;border-radius:12px;margin-block:12px}
+.gerdoo-review-consent p{font-size:.86rem;margin:0}
+.gerdoo-review-consent label{display:flex;align-items:center;gap:8px;font-size:.86rem;line-height:1.65}
+.gerdoo-review-consent input{width:18px;height:18px;min-height:0;flex:none}
+.gerdoo-review-controls{margin-block:12px}
+.gerdoo-review-controls [hidden],.gerdoo-public-review-list [hidden]{display:none!important}

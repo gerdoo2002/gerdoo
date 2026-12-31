@@ -152,6 +152,7 @@ function mergeGuest(current,old){
  if(!out.profile&&old.profile)out.profile=old.profile;return out;
 }
 async function ratingSummary(){return req('/rest/v1/rpc/gerdoo_rating_summary',{}, {token:session?await token():KEY})}
-window.GerdooCloud={enter,restore,saveState,leave,flush,guest,mergeGuest,ratingSummary,get account(){return session?{id:session.id,username:session.username}:null},onStatus(fn){listener=fn}};
+async function socialRpc(name,args={},authRequired=false){if(!/^gerdoo_[a-z0-9_]+$/.test(name))throw err('invalid');if(authRequired&&!session)throw err('signedout');return req('/rest/v1/rpc/'+name,args,{token:session?await token():KEY})}
+window.GerdooCloud={socialRpc,enter,restore,saveState,leave,flush,guest,mergeGuest,ratingSummary,get account(){return session?{id:session.id,username:session.username}:null},onStatus(fn){listener=fn}};
 window.addEventListener('online',()=>flush());
 })();
