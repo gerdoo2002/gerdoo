@@ -791,9 +791,12 @@ body[data-onboard=false] main.wrap{padding-block-start:24px}
 }
 @media(prefers-reduced-motion:reduce){.gerdoo-book-sheet,.gerdoo-inline-profile-editor,.gerdoo-settings-body,.gerdoo-memory-editor{animation:none!important}}
 
-/* Keep the last content fully scrollable above the fixed mobile navigation. */
+/* Give every content page breathing room; keep mobile content above the fixed nav. */
+body[data-onboard=false] main.wrap{padding-block-end:122px}
 @media(max-width:980px){
- body[data-onboard=false] main.wrap{padding-block-end:calc(104px + env(safe-area-inset-bottom,0px))}
+ body[data-onboard=false] main.wrap{padding-block-end:calc(140px + env(safe-area-inset-bottom,0px))}
+ /* The lettering is baked into the hero artwork; keep the search below it. */
+ .hero.hero-lettered + .search{margin-block-start:12px}
 }
 
 /* Compact account header and independent personal details accordion. */
