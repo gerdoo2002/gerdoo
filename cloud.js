@@ -11,7 +11,7 @@ function put(k,v){localStorage.setItem(k,JSON.stringify(v))}
 const cacheKey=id=>'gerdoo.cloud.cache.'+id, queueKey=id=>'gerdoo.cloud.queue.'+id;
 const empty=()=>({lang:'fa',city:'yazd',mode:'auto',profile:null,saved:[],visited:[],plans:{},stories:[],userReviews:[],ready:true});
 const isUUID=x=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(x));
-const validCities=['yazd','ahvaz'];
+const validCities=['yazd','ahvaz','isfahan'];
 const username=x=>String(x||'').trim().toLowerCase();
 const internalId=x=>username(x)+'@accounts.gerdoo.invalid';
 function err(code,status=0){return Object.assign(new Error(code),{code,status})}
