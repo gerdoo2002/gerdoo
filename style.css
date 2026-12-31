@@ -795,3 +795,8 @@ body[data-onboard=false] main.wrap{padding-block-start:24px}
 @media(max-width:980px){
  body[data-onboard=false] main.wrap{padding-block-end:calc(104px + env(safe-area-inset-bottom,0px))}
 }
+
+/* Compact account header and independent personal details accordion. */
+.gerdoo-profile-page .gerdoo-profile-name{min-width:0}
+.gerdoo-profile-page .gerdoo-profile-caption{overflow-wrap:anywhere}
+.gerdoo-personal-fold .gerdoo-profile-actions{margin-top:4px}
