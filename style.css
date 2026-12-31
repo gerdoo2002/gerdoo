@@ -489,7 +489,7 @@ body[data-mode="dark"] .discovery-page{--glass:rgba(36,40,39,.81);--glass-border
 .detail-title h1{font-size:clamp(1.4rem,3.2vw,1.9rem);line-height:1.45;margin:0;color:var(--list-ink)}
 .detail-main>p:not(.discovery-meta){color:var(--list-ink);line-height:1.9;margin:10px 0}
 .detail-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.detail-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;position:sticky;top:72px;z-index:2}
+.detail-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:5px;background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;position:sticky;top:72px;z-index:2}
 .detail-tabs button{font-family:inherit;font-weight:800;font-size:.86rem;line-height:1.4;border:0;border-radius:12px;padding:13px 5px;cursor:pointer;color:var(--list-muted);background:transparent}
 .detail-tabs button[aria-pressed=true]{background:var(--list-accent);color:var(--glass);color:#fff}
 body[data-mode="dark"] .detail-tabs button[aria-pressed=true]{color:#263c35}
@@ -601,3 +601,9 @@ body[data-city="ahvaz"][data-mode="dark"] .detail-actions .place-action{backgrou
 
 /* Account form uses the existing city palette and button styles. */
 #gerdooAuthForm{display:grid;gap:12px;margin-block:12px}#gerdooAuthForm .fineprint{margin:0}.gerdoo-auth-error{color:#a92e36;font-size:.9rem;margin:0}.gerdoo-auth-error:empty{display:none}.gerdoo-sync{font-size:.8rem;opacity:.8;margin:.3rem 0}.profile-details button.full+button.full{margin-top:8px}
+
+/* Compact identity and travel tip; extended facts stay in the history tab. */
+.gerdoo-tip{margin:.65rem 0 0;font-size:.92em;line-height:1.7}.history-detail-copy{line-height:1.9;white-space:pre-wrap}.detail-tabs button{overflow-wrap:anywhere}@media(max-width:620px){.detail-tabs button{padding:12px 3px;font-size:.74rem}}
+.discovery-rating{position:relative;flex-wrap:wrap;justify-content:center}
+.rating-local-note{display:block;flex:0 0 100%;text-align:center;font-size:.58rem;line-height:1.15;color:var(--list-muted)}
+.rating-local-note[hidden]{display:none}
