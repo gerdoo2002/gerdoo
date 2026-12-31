@@ -12,7 +12,7 @@ create table public.gerdoo_public_memories (
   title text not null check(length(title) between 1 and 80),
   body text not null check(length(body) between 1 and 900),
   entry_date date not null,
-  username text not null check(username ~ '^[a-z0-9_]{3,24}$'),
+  username text not null check(username ~ '^(?=[a-z0-9_.]{3,24}$)[a-z0-9_]+([.][a-z0-9_]+)*$'),
   avatar text check(avatar is null or (length(avatar) <= 100000 and avatar ~ '^data:image/jpeg;base64,[A-Za-z0-9+/=]+$')),
   photo text check(photo is null or (length(photo) <= 280000 and photo ~ '^data:image/jpeg;base64,[A-Za-z0-9+/=]+$')),
   age smallint check(age is null or age between 18 and 120),
@@ -29,7 +29,7 @@ create table public.gerdoo_public_memory_comments (
   id uuid primary key default gen_random_uuid(),
   memory_id uuid not null references public.gerdoo_public_memories(memory_id) on delete cascade,
   owner_id uuid not null references auth.users(id) on delete cascade,
-  username text not null check(username ~ '^[a-z0-9_]{3,24}$'),
+  username text not null check(username ~ '^(?=[a-z0-9_.]{3,24}$)[a-z0-9_]+([.][a-z0-9_]+)*$'),
   body text not null check(length(btrim(body)) between 1 and 140),
   created_at timestamptz not null default now()
 );
@@ -60,7 +60,7 @@ create function public.gerdoo_memory_publish(p_memory_id uuid,p_avatar text,p_sh
 returns void language plpgsql security definer set search_path='' as $$
 declare u uuid:=auth.uid(); handle text:=split_part(auth.jwt()->>'email','@',1); m public.memories%rowtype; p public.profiles%rowtype;
 begin
- if u is null or p_consent is distinct from true or coalesce(auth.jwt()->>'email','') !~ '^[a-z0-9_]{3,24}@accounts[.]gerdoo[.]invalid$' then raise exception 'explicit consent and account required' using errcode='42501'; end if;
+ if u is null or p_consent is distinct from true or coalesce(auth.jwt()->>'email','') !~ '^(?=[a-z0-9_.]{3,24}@)[a-z0-9_]+([.][a-z0-9_]+)*@accounts[.]gerdoo[.]invalid$' then raise exception 'explicit consent and account required' using errcode='42501'; end if;
  select * into m from public.memories where id=p_memory_id and user_id=u for update;
  if not found then raise exception 'not authorized' using errcode='42501'; end if;
  select * into p from public.profiles where user_id=u;
@@ -111,7 +111,7 @@ create function public.gerdoo_memory_comment_add(p_memory_id uuid,p_body text,p_
 returns uuid language plpgsql security definer set search_path='' as $$
 declare u uuid:=auth.uid(); handle text:=split_part(auth.jwt()->>'email','@',1); result uuid;
 begin
- if u is null or p_consent is distinct from true or coalesce(auth.jwt()->>'email','') !~ '^[a-z0-9_]{3,24}@accounts[.]gerdoo[.]invalid$' then raise exception 'account and consent required' using errcode='42501'; end if;
+ if u is null or p_consent is distinct from true or coalesce(auth.jwt()->>'email','') !~ '^(?=[a-z0-9_.]{3,24}@)[a-z0-9_]+([.][a-z0-9_]+)*@accounts[.]gerdoo[.]invalid$' then raise exception 'account and consent required' using errcode='42501'; end if;
  if exists(select 1 from public.gerdoo_public_memory_comments where owner_id=u and created_at>now()-interval '3 seconds') then raise exception 'slow down' using errcode='23514'; end if;
  insert into public.gerdoo_public_memory_comments(memory_id,owner_id,username,body) values(p_memory_id,u,handle,btrim(p_body)) returning id into result; return result;
 end $$;
@@ -131,7 +131,7 @@ create table if not exists public.gerdoo_public_reviews (
   body text not null check (char_length(body) between 1 and 300),
   pros text not null default '' check (char_length(pros)<=100),
   cons text not null default '' check (char_length(cons)<=100),
-  username text not null check (username ~ '^[a-z0-9_]{3,24}$'),
+  username text not null check (username ~ '^(?=[a-z0-9_.]{3,24}$)[a-z0-9_]+([.][a-z0-9_]+)*$'),
   avatar text not null default '' check (char_length(avatar)<=90000 and (avatar='' or avatar ~ '^data:image/jpeg;base64,[A-Za-z0-9+/]+={0,2}$')),
   published_at timestamptz not null default now(),
   primary key (owner_id, city, place_id)
@@ -172,7 +172,7 @@ declare
   src public.reviews%rowtype;
 begin
   if u is null or p_consent is distinct from true then raise exception 'consent_required' using errcode='42501'; end if;
-  if em is null or em !~ '^[a-z0-9_]{3,24}@accounts[.]gerdoo[.]invalid$' then raise exception 'invalid_account' using errcode='42501'; end if;
+  if em is null or em !~ '^(?=[a-z0-9_.]{3,24}@)[a-z0-9_]+([.][a-z0-9_]+)*@accounts[.]gerdoo[.]invalid$' then raise exception 'invalid_account' using errcode='42501'; end if;
   un := split_part(em,'@',1);
   -- Do not publish any stale snapshot if pending private-review synchronization failed.
   select * into src from public.reviews r
@@ -257,13 +257,13 @@ begin
     raise exception 'Admin authorization required' using errcode='42501';
   end if;
   select jsonb_build_object(
-    'users',(select count(*) from auth.users u where lower(u.email) ~ '^[a-z0-9_]{3,24}@accounts[.]gerdoo[.]invalid$'),
+    'users',(select count(*) from auth.users u where lower(u.email) ~ '^(?=[a-z0-9_.]{3,24}@)[a-z0-9_]+([.][a-z0-9_]+)*@accounts[.]gerdoo[.]invalid$'),
     'reviews',(select count(*) from public.gerdoo_public_reviews),
     'memories',(select count(*) from public.gerdoo_public_memories),
     'comments',(select count(*) from public.gerdoo_public_memory_comments)
   ) into v_counts;
   if p_kind='users' then
-    select count(*) into v_total from auth.users u where lower(u.email) ~ '^[a-z0-9_]{3,24}@accounts[.]gerdoo[.]invalid$';
+    select count(*) into v_total from auth.users u where lower(u.email) ~ '^(?=[a-z0-9_.]{3,24}@)[a-z0-9_]+([.][a-z0-9_]+)*@accounts[.]gerdoo[.]invalid$';
     select coalesce(jsonb_agg(to_jsonb(t) order by t.created_at desc, t.username),'[]'::jsonb) into v_items from (
       select split_part(lower(u.email),'@',1) as username, u.created_at,
         (select count(*) from public.reviews r where r.user_id=u.id) as review_count,
@@ -271,7 +271,7 @@ begin
         (select count(*) from public.gerdoo_public_memories m where m.owner_id=u.id) as public_memory_count,
         (select count(*) from public.gerdoo_public_memory_comments c where c.owner_id=u.id) as public_comment_count
       from auth.users u
-      where lower(u.email) ~ '^[a-z0-9_]{3,24}@accounts[.]gerdoo[.]invalid$'
+      where lower(u.email) ~ '^(?=[a-z0-9_.]{3,24}@)[a-z0-9_]+([.][a-z0-9_]+)*@accounts[.]gerdoo[.]invalid$'
       order by u.created_at desc, username
       limit 25 offset v_offset
     ) t;

@@ -14,7 +14,7 @@ create table if not exists public.gerdoo_community_notifications (
   id uuid primary key default gen_random_uuid(),
   recipient_id uuid not null references auth.users(id) on delete cascade,
   actor_id uuid not null references auth.users(id) on delete cascade,
-  actor text not null check(actor ~ '^[a-z0-9_]{3,24}$'),
+  actor text not null check(actor ~ '^(?=[a-z0-9_.]{3,24}$)[a-z0-9_]+([.][a-z0-9_]+)*$'),
   kind text not null check(kind in ('memory_like','memory_comment','comment_reply','comment_like')),
   memory_id uuid not null references public.gerdoo_public_memories(memory_id) on delete cascade,
   comment_id uuid references public.gerdoo_public_memory_comments(id) on delete cascade,
@@ -37,7 +37,7 @@ declare handle text;
 begin
   if p_recipient is null or p_actor is null or p_recipient=p_actor then return; end if;
   select split_part(u.email,'@',1) into handle from auth.users u
-    where u.id=p_actor and u.email ~ '^[a-z0-9_]{3,24}@accounts[.]gerdoo[.]invalid$';
+    where u.id=p_actor and u.email ~ '^(?=[a-z0-9_.]{3,24}@)[a-z0-9_]+([.][a-z0-9_]+)*@accounts[.]gerdoo[.]invalid$';
   if not found then return; end if;
   insert into public.gerdoo_community_notifications(recipient_id,actor_id,actor,kind,memory_id,comment_id)
     values(p_recipient,p_actor,handle,p_kind,p_memory,p_comment) on conflict do nothing;
@@ -105,7 +105,7 @@ create or replace function public.gerdoo_memory_comment_add_v2(p_memory_id uuid,
 returns uuid language plpgsql security definer set search_path='' as $$
 declare u uuid:=auth.uid(); handle text:=split_part(auth.jwt()->>'email','@',1); result uuid;
 begin
- if u is null or p_consent is distinct from true or coalesce(auth.jwt()->>'email','') !~ '^[a-z0-9_]{3,24}@accounts[.]gerdoo[.]invalid$' then raise exception 'account and consent required' using errcode='42501'; end if;
+ if u is null or p_consent is distinct from true or coalesce(auth.jwt()->>'email','') !~ '^(?=[a-z0-9_.]{3,24}@)[a-z0-9_]+([.][a-z0-9_]+)*@accounts[.]gerdoo[.]invalid$' then raise exception 'account and consent required' using errcode='42501'; end if;
  -- Comments and replies are public snapshots, never private messages. Only existing parents within this memory accepted.
  if p_parent_id is not null and not exists(select 1 from public.gerdoo_public_memory_comments c where c.id=p_parent_id and c.memory_id=p_memory_id) then
    raise exception 'invalid parent comment' using errcode='22023';
@@ -131,7 +131,7 @@ create or replace function public.gerdoo_memory_comment_like(p_comment_id uuid,p
 returns integer language plpgsql security definer set search_path='' as $$
 declare u uuid:=auth.uid(); result integer;
 begin
- if u is null or coalesce(auth.jwt()->>'email','') !~ '^[a-z0-9_]{3,24}@accounts[.]gerdoo[.]invalid$' then raise exception 'account required' using errcode='42501'; end if;
+ if u is null or coalesce(auth.jwt()->>'email','') !~ '^(?=[a-z0-9_.]{3,24}@)[a-z0-9_]+([.][a-z0-9_]+)*@accounts[.]gerdoo[.]invalid$' then raise exception 'account required' using errcode='42501'; end if;
  if p_liked is null then raise exception 'invalid like' using errcode='22023'; end if;
  if not exists(select 1 from public.gerdoo_public_memory_comments where id=p_comment_id) then raise exception 'comment unavailable' using errcode='22023'; end if;
  if p_liked then insert into public.gerdoo_public_memory_comment_likes(comment_id,owner_id) values(p_comment_id,u) on conflict do nothing;
