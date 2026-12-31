@@ -511,3 +511,7 @@ body[data-mode="dark"] .detail-tabs button[aria-pressed=true]{color:#263c35}
 .discovery-hero img.food-sticker{width:min(440px,94%);max-height:150px;filter:drop-shadow(0 7px 6px #3d35231f)}
 @media(max-width:620px){.discovery-hero img.food-sticker{width:min(360px,96%);max-height:122px}}
 .memories-heading{padding:16px 18px;background:var(--soft);border-radius:20px;margin-bottom:14px}
+
+.photo-credit{font-size:.73rem;margin:-9px 4px 14px;line-height:1.7;color:var(--list-ink)}.photo-credit a{color:var(--list-accent);text-decoration:underline;text-underline-offset:2px}
+
+.discovery-thumb.documentary img,.detail-image.documentary img{filter:saturate(.94) contrast(1.025) brightness(1.025)}
