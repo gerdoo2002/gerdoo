@@ -20,9 +20,9 @@ function ownControls(p,lang,avatar){
  const l=L(lang);
  return '<div class="gerdoo-review-controls" data-public-review-own data-city="'+esc(p.city)+'" data-place="'+esc(p.id)+'" data-lang="'+esc(lang)+'"><p data-review-status class="fineprint">'+esc(l.loading)+'</p><form data-review-optin hidden>'+consentMarkup(lang,avatar)+'<button type="submit" class="button secondary">'+esc(l.publish)+'</button></form><button hidden type="button" data-review-unpublish class="button secondary">'+esc(l.unpublish)+'</button></div>';
 }
-function card(r,l){
+function card(r,l,lang){
  const count=Math.max(1,Math.min(5,Number(r.rating)||1));
- return '<article class="discovery-review gerdoo-public-review-card"><div class="gerdoo-review-author">'+(av(r.avatar)?'<img loading="lazy" src="'+esc(r.avatar)+'" alt="">':'<span class="gerdoo-review-placeholder" aria-hidden="true">●</span>')+'<b dir="ltr">@'+esc(r.username)+'</b>'+(r.mine?'<small>'+esc(l.mine)+'</small>':'')+'<span class="review-stars" dir="ltr">'+('★'.repeat(count))+' '+count+'</span></div><p>'+esc(r.body)+'</p>'+(r.pros?'<p><b>'+esc(l.pros)+':</b> '+esc(r.pros)+'</p>':'')+(r.cons?'<p><b>'+esc(l.cons)+':</b> '+esc(r.cons)+'</p>':'')+'</article>';
+ return '<article class="discovery-review gerdoo-public-review-card"><div class="gerdoo-review-author">'+(av(r.avatar)?'<img loading="lazy" src="'+esc(r.avatar)+'" alt="">':'<span class="gerdoo-review-placeholder" aria-hidden="true">●</span>')+'<b dir="ltr">@'+esc(r.username)+'</b>'+(r.mine?'<small>'+esc(l.mine)+'</small>':'')+'<span class="review-stars" dir="ltr">'+('★'.repeat(count))+' '+count+'</span></div><p>'+esc(r.body)+'</p>'+(r.pros?'<p><b>'+esc(l.pros)+':</b> '+esc(r.pros)+'</p>':'')+(r.cons?'<p><b>'+esc(l.cons)+':</b> '+esc(r.cons)+'</p>':'')+GerdooPublicTranslation(lang,[r.body,r.pros,r.cons])+'</article>';
 }
 async function loadList(el,append=false){
  const l=L(el.dataset.lang),content=el.querySelector('[data-review-items]'),more=el.querySelector('[data-review-more]');
@@ -32,7 +32,7 @@ async function loadList(el,append=false){
   const rows=await C().socialRpc('gerdoo_public_place_reviews',{p_city:el.dataset.city,p_place:el.dataset.place,p_offset:offset},false);
   if(!Array.isArray(rows))throw Error('rows');
   if(!el.isConnected)return;
-  if(!append)content.innerHTML=rows.length?rows.map(r=>card(r,l)).join(''):'<p class="detail-unverified">'+esc(l.empty)+'</p>'; else content.insertAdjacentHTML('beforeend',rows.map(r=>card(r,l)).join(''));
+  if(!append)content.innerHTML=rows.length?rows.map(r=>card(r,l,el.dataset.lang)).join(''):'<p class="detail-unverified">'+esc(l.empty)+'</p>'; else content.insertAdjacentHTML('beforeend',rows.map(r=>card(r,l,el.dataset.lang)).join(''));
   el.dataset.offset=offset+rows.length;more.hidden=rows.length<20;
  }catch(e){if(el.isConnected&&!append)content.textContent=l.error;more.hidden=true}
  finally{more.disabled=false}

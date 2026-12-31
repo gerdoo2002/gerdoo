@@ -123,7 +123,7 @@ async function load(defaults){
  }catch(e){if(session?.id!==id||!old)throw e;baseline=clean(old);listener('offline');return baseline}
 }
 async function enter(name,password,registration,defaults){
- name=username(name);if(!/^[a-z0-9_]{3,24}$/.test(name)||password.length<8||new TextEncoder().encode(password).length>72)throw err('invalid');
+ name=username(name);if(!/^(?=[a-z0-9_.]{3,24}$)[a-z0-9_]+(?:[.][a-z0-9_]+)*$/.test(name)||password.length<8||new TextEncoder().encode(password).length>72)throw err('invalid');
  if(registration)await req('/functions/v1/gerdoo-register',{username:name,password},{token:KEY});
  const data=await req('/auth/v1/token?grant_type=password',{email:internalId(name),password});
  storeSession(data);
