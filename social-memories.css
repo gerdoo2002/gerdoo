@@ -43,3 +43,39 @@ body[data-mode=dark] .social-memory-actions .liked{color:#ff9cab}
 .social-profile-note{margin:12px 0;padding-inline:3px}
 .gerdoo-admin-back{margin-bottom:14px}
 @media(max-width:680px){.social-memory-grid{grid-template-columns:1fr;gap:12px}.gerdoo-social-feed{margin-top:30px}.social-memory-card{padding:14px}.social-trip-photo{max-height:280px}.gerdoo-social-feed .section-head>.button{min-height:40px}.social-avatar{width:40px;height:40px}}
+
+/* One horizontal row: four visible cards on desktop, two on smaller screens. */
+.social-carousel-controls{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:0 0 8px}
+.social-carousel-controls button{display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--primary);width:38px;height:38px;border-radius:50%;font-size:1.55rem;line-height:1}
+.social-memory-grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;scroll-snap-type:inline proximity;scrollbar-width:thin;scrollbar-color:var(--primary) transparent;padding:2px 1px 12px}
+.social-memory-grid .social-memory-card{scroll-snap-align:start;padding:14px;gap:9px}
+.social-memory-grid .social-person{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 8px}
+.social-memory-grid .social-avatar{width:36px;height:36px;grid-row:1/3}
+.social-memory-grid .social-person>div{grid-column:2;min-width:0}
+.social-memory-grid .social-person time{grid-column:2;font-size:.72rem}
+.social-memory-grid .social-person strong{font-size:.82rem}
+.social-memory-grid .social-person small{font-size:.75rem}
+.social-memory-grid .social-memory-card h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:1rem;line-height:1.55}
+.social-memory-grid .social-story-body{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:.86rem}
+.social-memory-grid .social-trip-photo{aspect-ratio:5/4;object-fit:cover;height:auto}
+.social-read-story{font-size:.8rem;color:var(--primary);font-weight:700;text-align:start;padding:3px 0;min-height:32px;margin-top:auto}
+.social-memory-grid .social-memory-actions{margin-top:0;gap:3px;justify-content:space-between}
+.social-memory-grid .social-memory-actions button{font-size:.78rem;gap:3px;padding-inline:2px;min-height:40px}
+.social-memory-detail .social-memory-card{box-shadow:none;border:0;padding:0}
+.social-comment-reply{margin-inline-start:18px;padding-inline-start:10px;border-inline-start:2px solid var(--line)}
+.social-comment small{display:block;color:var(--muted);font-size:.75rem;margin-top:3px}
+.social-comment-actions{display:flex;align-items:center;gap:15px}
+.social-comment-actions button{min-height:40px}
+.social-comment-actions button[aria-pressed=true]{color:#d04a60}
+.social-reply-target{padding:8px 10px;border-radius:10px;background:var(--soft);color:var(--ink);font-size:.85rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.social-reply-target button{font-size:.75rem;color:var(--primary);margin-inline-start:auto}
+.social-bell{position:relative;display:grid;place-items:center;width:40px;height:42px;border-radius:12px;color:var(--primary);flex:0 0 auto}
+.social-bell:hover{background:var(--soft)}
+.social-notification-count{position:absolute;inset-inline-end:0;top:0;min-width:18px;height:18px;display:grid;place-items:center;border-radius:999px;background:#b92f47;color:white;font-size:11px;padding:1px 3px;font-weight:bold;line-height:1}
+.social-notification-count[hidden]{display:none}
+#gerdooNotificationList{display:grid;gap:8px;margin-top:12px;max-height:55vh;overflow:auto}
+.social-notification{display:grid;gap:5px;text-align:start;padding:12px;border-radius:12px;border:1px solid var(--line);color:var(--ink);width:100%;overflow-wrap:anywhere}
+.social-notification.new{background:var(--soft);border-inline-start:3px solid var(--primary)}
+.social-notification small,.social-notification time{font-size:.78rem;color:var(--muted)}
+@media(max-width:980px){.social-memory-grid{grid-template-columns:none;grid-auto-columns:calc((100% - 12px)/2);gap:12px}.social-memory-grid .social-memory-card{padding:11px;gap:7px}.social-memory-grid .social-person{grid-template-columns:30px minmax(0,1fr);gap:3px 5px}.social-memory-grid .social-avatar{width:30px;height:30px}.social-memory-grid .social-memory-card h3{font-size:.9rem}.social-memory-grid .social-story-body{font-size:.8rem}.social-memory-grid .social-memory-actions button{font-size:.72rem}.social-bell{width:34px;height:40px}}
+.social-highlight-comment{background:var(--soft);border-radius:10px;padding-inline:10px}
