@@ -515,3 +515,19 @@ body[data-mode="dark"] .detail-tabs button[aria-pressed=true]{color:#263c35}
 .photo-credit{font-size:.73rem;margin:-9px 4px 14px;line-height:1.7;color:var(--list-ink)}.photo-credit a{color:var(--list-accent);text-decoration:underline;text-underline-offset:2px}
 
 .discovery-thumb.documentary img,.detail-image.documentary img{filter:saturate(.94) contrast(1.025) brightness(1.025)}
+
+/* Friendly, rounded display heading, in the same clay lettering family as the travel banners. */
+html:root .home-action-row + .experience-section .section-head h2.experience-title{
+ font-family:"Gerdoo Sans",Arial,sans-serif;font-size:clamp(1.28rem,2.55vw,2rem);
+ font-weight:900;line-height:1.55;letter-spacing:0;margin:0;display:inline-block;
+ color:#955135;-webkit-text-stroke:.45px currentColor;paint-order:stroke fill;
+ text-shadow:0 1px 0 rgba(255,255,255,.72),0 2px 2px #7c4a2521;
+}
+html:root .home-action-row + .experience-section .section-head h2.experience-title::after{content:none;display:none}
+html:root body[data-city=ahvaz] .experience-section h2.experience-title{color:#a64b30}
+html:root body[data-mode=dark] .experience-section h2.experience-title{color:var(--ink);text-shadow:none}
+@media(prefers-color-scheme:dark){html:root body[data-mode=auto] .experience-section h2.experience-title{color:var(--ink);text-shadow:none}}
+
+.photo-credit{margin:6px 4px 12px;font-size:.72rem;color:var(--list-muted);text-align:end}
+.photo-credit summary{cursor:pointer;display:list-item;width:max-content;margin-inline-start:auto;list-style-position:inside}
+.photo-credit p{font-size:.73rem;padding-top:6px;margin:0;line-height:1.6}
