@@ -702,3 +702,96 @@ body[data-onboard=false] main.wrap{padding-block-start:24px}
  --nav-cutout:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Ccircle fill='white' cx='121' cy='135.5' r='104'/%3E%3Cpath fill='white' d='M179 12 Q188 5 192 15 L188 33 Q184 42 176 37 Q171 34 175 22Z M210 24 Q217 17 223 25 Q227 31 220 39 L209 51 Q202 55 198 47 Q197 41 210 24Z M218 55 L233 49 Q241 48 243 56 Q244 63 235 67 L222 73 Q212 75 211 66 Q210 60 218 55Z'/%3E%3C/svg%3E");
  mask-image:var(--nav-cutout);-webkit-mask-image:var(--nav-cutout)
 }
+
+/* Owner-approved personal page and diary; scoped to these two pages only. */
+.gerdoo-profile-page .gerdoo-profile-hero{align-items:center}
+.gerdoo-profile-page .gerdoo-avatar-wrap{position:relative;flex:none;width:82px;height:82px}
+.gerdoo-profile-page .gerdoo-avatar-wrap .gerdoo-profile-avatar{width:100%;height:100%;object-fit:contain}
+.gerdoo-profile-page .gerdoo-avatar-wrap .gerdoo-profile-avatar.uploaded{border-radius:50%;object-fit:cover;mix-blend-mode:normal;border:2px solid var(--surface);box-shadow:0 2px 8px #0002}
+.gerdoo-avatar-edit{position:absolute;inset-inline-end:-3px;bottom:-3px;display:grid;place-items:center;min-height:30px;width:30px;height:30px;padding:5px;border-radius:50%;background:var(--primary);color:var(--surface);border:2px solid var(--surface);box-shadow:0 2px 6px #0002}
+.gerdoo-avatar-edit svg{width:17px;height:17px;display:block}
+.gerdoo-personal-under-hero{padding:0 8px 16px;margin-bottom:8px}
+.gerdoo-personal-under-hero .gerdoo-profile-values{gap:8px 16px}
+.gerdoo-personal-under-hero .gerdoo-profile-actions{margin-top:16px}
+.gerdoo-inline-profile-editor{animation:gerdoo-fold-in .2s ease-out}
+.gerdoo-inline-profile-editor .gerdoo-avatar-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.gerdoo-avatar-tools .fineprint{flex-basis:100%;margin:0}
+.gerdoo-avatar-tools button[hidden]{display:none!important}
+.gerdoo-guest-actions{display:flex;gap:8px;flex-wrap:wrap}
+.gerdoo-guest-actions .button{flex:1}
+.gerdoo-settings-fold{padding:0!important;overflow:hidden}
+.gerdoo-settings-fold summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:16px 20px;font-weight:800;color:var(--primary);list-style:none;min-height:56px}
+.gerdoo-settings-fold summary::-webkit-details-marker{display:none}
+.gerdoo-fold-arrow{display:grid;place-items:center;font-size:1.35rem;transition:transform .2s ease;line-height:1}
+.gerdoo-settings-fold[open] .gerdoo-fold-arrow{transform:rotate(180deg)}
+.gerdoo-settings-body{padding:4px 20px 20px;display:grid;gap:12px;animation:gerdoo-fold-in .2s ease-out}
+@keyframes gerdoo-fold-in{from{opacity:.4;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.gerdoo-memory-link.memories-card{width:100%;text-align:start;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease;box-shadow:var(--shadow)}
+.gerdoo-memory-link.memories-card:hover{transform:translateY(-2px)}
+.gerdoo-memory-link-arrow{font-size:2rem;color:var(--primary);line-height:1;margin-inline-start:auto}
+.gerdoo-stories-page{max-width:950px;margin-inline:auto}
+.gerdoo-stories-page .page-head{align-items:center;gap:12px}
+.gerdoo-stories-page .page-head h1{font-size:clamp(1.5rem,3.4vw,2rem);margin:0}
+.gerdoo-memory-back.back{margin:0;align-self:center;color:var(--primary);white-space:nowrap}
+.gerdoo-notebook{--paper:color-mix(in srgb,var(--surface) 94%,var(--gold));--paper-rule:color-mix(in srgb,var(--line) 55%,transparent);--book-edge:color-mix(in srgb,var(--primary) 62%,var(--surface));border-radius:24px;border:1px solid var(--line);padding:16px;background:color-mix(in srgb,var(--primary) 12%,var(--surface));box-shadow:var(--shadow)}
+.gerdoo-notebook-spread{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);border:1px solid var(--book-edge);border-radius:16px;overflow:hidden;perspective:1600px;box-shadow:0 8px 22px #211b151a;align-items:stretch;min-height:360px}
+.gerdoo-book-index,.gerdoo-book-sheet{min-width:0;background:var(--paper);color:var(--ink);padding:24px;position:relative}
+.gerdoo-book-index{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-inline-end:1px solid var(--book-edge);gap:8px;box-shadow:inset -9px 0 18px #221b1510}
+[dir=ltr] .gerdoo-book-index{box-shadow:inset -9px 0 18px #221b1510}
+[dir=rtl] .gerdoo-book-index{box-shadow:inset 9px 0 18px #221b1510}
+.gerdoo-book-mark{width:64px;height:64px;object-fit:contain;border-radius:50%;box-shadow:0 3px 12px #0001;margin:0 0 8px}
+.gerdoo-book-city{font-size:.84rem;color:var(--muted);font-weight:600}
+.gerdoo-book-index h2{font-size:1.5rem;color:var(--primary)}
+.gerdoo-book-index p,.gerdoo-book-index time{font-size:.85rem;color:var(--muted)}
+.gerdoo-book-rule{width:52%;height:1px;background:var(--line);margin:8px auto}
+.gerdoo-book-sheet{display:flex;flex-direction:column;min-height:360px;isolation:isolate;transform-origin:left center}
+[dir=rtl] .gerdoo-book-sheet{transform-origin:right center}
+.gerdoo-book-sheet:before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:9px;background:linear-gradient(90deg,#0002,transparent);pointer-events:none;z-index:-1}
+[dir=rtl] .gerdoo-book-sheet:before{background:linear-gradient(270deg,#0002,transparent)}
+.gerdoo-book-sheet-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px;color:var(--muted);font-size:.78rem;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.gerdoo-book-sheet h3{margin:16px 0 8px;font-size:1.3rem;color:var(--primary);overflow-wrap:anywhere}
+.gerdoo-book-writing{min-height:208px;flex:1;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);line-height:2.05;padding:0 1px 10px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(2.05em - 1px),var(--paper-rule) calc(2.05em - 1px),var(--paper-rule) 2.05em)}
+.gerdoo-memory-delete{align-self:flex-end;color:var(--muted);font-size:.82rem;font-weight:600;padding:8px;min-height:40px}
+.gerdoo-memory-delete:hover{text-decoration:underline}
+.gerdoo-book-empty{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:4px}
+.gerdoo-book-empty>span{font-size:2rem;color:var(--primary)}
+.gerdoo-book-empty h3{margin:0}
+.gerdoo-book-empty p{font-size:.9rem}
+.gerdoo-book-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px}
+.gerdoo-book-controls .button{font-size:.82rem;padding:8px 12px;gap:6px;min-height:44px}
+.gerdoo-book-controls .button:disabled{opacity:.45;cursor:default;transform:none}
+.gerdoo-book-controls>span{font-size:.84rem;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.gerdoo-book-sheet.turn-next{animation:gerdoo-turn-next .42s cubic-bezier(.24,.7,.24,1) both}
+.gerdoo-book-sheet.turn-prev{animation:gerdoo-turn-prev .42s cubic-bezier(.24,.7,.24,1) both}
+[dir=rtl] .gerdoo-book-sheet.turn-next{animation-name:gerdoo-turn-prev}
+[dir=rtl] .gerdoo-book-sheet.turn-prev{animation-name:gerdoo-turn-next}
+@keyframes gerdoo-turn-next{from{transform:rotateY(-68deg);opacity:.35;box-shadow:15px 5px 30px #0003}to{transform:rotateY(0);opacity:1;box-shadow:none}}
+@keyframes gerdoo-turn-prev{from{transform:rotateY(68deg);opacity:.35;box-shadow:-15px 5px 30px #0003}to{transform:rotateY(0);opacity:1;box-shadow:none}}
+.gerdoo-new-memory-head{display:flex;justify-content:center;margin:20px 0 12px}
+.gerdoo-new-memory-head .button{min-width:min(100%,240px)}
+.gerdoo-memory-editor{animation:gerdoo-fold-in .2s ease-out}
+.gerdoo-memory-editor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:620px){
+ .gerdoo-profile-page .gerdoo-avatar-wrap{width:68px;height:68px}
+ .gerdoo-personal-under-hero{padding-inline:2px}
+ .gerdoo-personal-under-hero .gerdoo-profile-values{gap:8px 12px}
+ .gerdoo-settings-fold summary{padding:14px 16px}
+ .gerdoo-settings-body{padding:4px 16px 16px}
+ .gerdoo-notebook{padding:8px;border-radius:20px}
+ .gerdoo-notebook-spread{grid-template-columns:1fr;min-height:0;border-radius:12px}
+ .gerdoo-book-index{padding:12px 16px;display:grid;grid-template-columns:40px 1fr;gap:0 10px;text-align:start;justify-items:start;border-inline-end:0;border-bottom:1px solid var(--line);box-shadow:none!important}
+ .gerdoo-book-mark{width:40px;height:40px;margin:0;grid-row:span 2}
+ .gerdoo-book-index h2{font-size:1rem;line-height:1.3}.gerdoo-book-index p,.gerdoo-book-index time,.gerdoo-book-rule{display:none}
+ .gerdoo-book-city{font-size:.74rem}
+ .gerdoo-book-sheet{padding:16px;min-height:300px}
+ .gerdoo-book-sheet h3{font-size:1.1rem;margin-top:12px}
+ .gerdoo-book-writing{min-height:180px}
+ .gerdoo-book-controls{margin-top:12px;gap:4px}
+ .gerdoo-book-controls .button{font-size:.76rem;padding:8px;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){.gerdoo-book-sheet,.gerdoo-inline-profile-editor,.gerdoo-settings-body,.gerdoo-memory-editor{animation:none!important}}
+
+/* Keep the last content fully scrollable above the fixed mobile navigation. */
+@media(max-width:980px){
+ body[data-onboard=false] main.wrap{padding-block-end:calc(104px + env(safe-area-inset-bottom,0px))}
+}
