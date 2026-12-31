@@ -805,3 +805,15 @@ body[data-onboard=false] main.wrap{padding-block-start:24px}
 .gerdoo-saved-hero img.gerdoo-page-art,.gerdoo-passport-art img.gerdoo-page-art,.gerdoo-profile-page .gerdoo-profile-avatar:not(.uploaded){background:transparent;mix-blend-mode:normal!important;mask-image:none!important;-webkit-mask-image:none!important;border-radius:0!important}
 .gerdoo-passport-art img.gerdoo-page-art{transform:none;filter:drop-shadow(0 4px 6px #291a151b)}
 .mark{background:transparent url('gerdoo-brand-mark-v2.png') center/contain no-repeat;box-shadow:none}
+
+/* Personal settings: a compact, accessible segmented control rather than native dropdowns. */
+.gerdoo-settings-choice{display:grid;gap:7px}
+.gerdoo-settings-label{font-size:.9rem;font-weight:700;color:var(--ink)}
+.gerdoo-settings-segments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;background:color-mix(in srgb,var(--accent) 9%,var(--bg));border:1px solid var(--line);border-radius:17px;padding:5px}
+.gerdoo-settings-option{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:9px 4px;min-width:0;min-height:49px;border:1px solid transparent;border-radius:12px;color:var(--muted);font-weight:700;font-size:.88rem;line-height:1.4;transition:background .18s,color .18s,border .18s}
+.gerdoo-settings-option.selected{color:var(--primary);background:var(--surface);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 2px 7px #241c1410}
+.gerdoo-settings-option:hover:not(.selected){color:var(--primary);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.gerdoo-settings-symbol{display:grid;place-items:center;width:23px;height:23px}
+.gerdoo-settings-symbol svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.gerdoo-settings-option:focus-visible{outline-offset:1px}
+@media(max-width:400px){.gerdoo-settings-option{font-size:.78rem;min-height:48px;padding:7px 2px}.gerdoo-settings-segments{gap:3px;padding:4px}}
