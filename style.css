@@ -607,3 +607,75 @@ body[data-city="ahvaz"][data-mode="dark"] .detail-actions .place-action{backgrou
 .discovery-rating{position:relative;flex-wrap:wrap;justify-content:center}
 .rating-local-note{display:block;flex:0 0 100%;text-align:center;font-size:.58rem;line-height:1.15;color:var(--list-muted)}
 .rating-local-note[hidden]{display:none}
+
+/* Personal travel pages only. Keep existing city background, global theme, navigation and discovery cards unchanged. */
+.gerdoo-category-swipe{touch-action:pan-y}
+.gerdoo-category-hero{position:relative}
+.gerdoo-category-arrow{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:40px;height:40px;padding:8px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--primary);box-shadow:0 3px 9px #30241915;z-index:2}
+.gerdoo-category-arrow svg{width:23px;height:23px;display:block}
+.gerdoo-category-previous{left:2px;right:auto}.gerdoo-category-next{right:2px;left:auto}
+.gerdoo-category-arrow:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.gerdoo-category-hero img.food-sticker{max-width:calc(100% - 92px)}
+.gerdoo-city-tag{display:inline-flex;padding:5px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--primary);font-size:.87rem;font-weight:700;white-space:nowrap}
+.gerdoo-passport-page .page-head,.gerdoo-saved-page .page-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gerdoo-passport-cover{--passport-glow:var(--soft);position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;overflow:hidden;min-height:204px;border-radius:25px;padding:20px 26px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.gerdoo-passport-cover:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(125deg,transparent 38%,color-mix(in srgb,var(--accent) 19%,var(--surface)) 100%)}
+.gerdoo-passport-copy{min-width:0;position:relative;z-index:1}
+.gerdoo-passport-copy h2{margin:0 0 3px;font-size:clamp(1.12rem,2.7vw,1.6rem);color:var(--primary);line-height:1.5}
+.gerdoo-passport-count{display:flex;align-items:baseline;gap:8px;margin:1px 0;color:var(--primary);line-height:1.35;flex-wrap:wrap}
+.gerdoo-passport-count strong{font-size:clamp(2rem,4.4vw,3.05rem);font-weight:800}
+.gerdoo-passport-count span{color:var(--muted);font-size:1.12rem;font-weight:700}
+.gerdoo-passport-copy p{color:var(--muted);font-size:.9rem;margin:0 0 15px}
+.gerdoo-passport-progress{height:9px;background:color-mix(in srgb,var(--accent) 20%,var(--surface));border-radius:99px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));overflow:hidden;max-width:290px}
+.gerdoo-passport-progress span{display:block;height:100%;background:var(--primary);border-radius:99px;min-width:0}
+.gerdoo-passport-art{position:relative;isolation:isolate;display:grid;place-items:center;min-width:0;height:180px}
+.gerdoo-passport-halo{position:absolute;width: min(225px,100%);height:100%;border-radius:50%;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 40%,#fff1dc),transparent 70%);z-index:-1;transform:rotate(-12deg)}
+.gerdoo-passport-art img{width:min(190px,100%);height:auto;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;transform:rotate(-7deg);filter:drop-shadow(0 5px 5px #392b2214)}
+body[data-mode=dark] .gerdoo-passport-art img{mix-blend-mode:normal;border-radius:46%;mask-image:radial-gradient(ellipse,#000 52%,transparent 83%)}
+@media(prefers-color-scheme:dark){body[data-mode=auto] .gerdoo-passport-art img{mix-blend-mode:normal;border-radius:46%;mask-image:radial-gradient(ellipse,#000 52%,transparent 83%)}}
+.gerdoo-inline-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:23px 0 13px;flex-wrap:wrap}
+.gerdoo-inline-head h2{font-size:1.13rem;color:var(--primary);margin:0}
+.gerdoo-local-tabs{display:flex;gap:4px;max-width:100%;overflow-x:auto;scrollbar-width:none;align-items:center;padding:4px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.gerdoo-local-tabs button{background:transparent;color:var(--muted);border:none;border-radius:10px;padding:6px 10px;white-space:nowrap;font-size:.83rem;font-weight:700;flex-shrink:0;cursor:pointer}
+.gerdoo-local-tabs button.active{background:var(--primary);color:var(--surface)}
+.gerdoo-stamp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gerdoo-stamp{position:relative;min-width:0;display:flex;align-items:center;flex-direction:column;text-align:center;gap:7px;padding:15px 10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:20px;color:var(--ink);box-shadow:var(--shadow)}
+.gerdoo-stamp.earned{border-color:color-mix(in srgb,var(--primary) 54%,var(--line));background:linear-gradient(160deg,var(--surface),color-mix(in srgb,var(--accent) 23%,var(--surface)))}
+.gerdoo-stamp-mark{width:86px;height:86px;border-radius:50%;padding:5px;border:2px dashed var(--primary);background:color-mix(in srgb,var(--accent) 20%,var(--surface));transform:rotate(-7deg);display:grid;place-items:center}
+.gerdoo-stamp-mark img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:2px solid var(--surface)}
+.gerdoo-stamp.unearned .gerdoo-stamp-mark{opacity:.49;filter:grayscale(.85);border-color:var(--muted)}
+.gerdoo-stamp-check{position:absolute;top:10px;inset-inline-end:10px;border-radius:50%;width:25px;height:25px;display:grid;place-items:center;background:var(--primary);color:var(--surface);font-size:.9rem;font-weight:800}
+.gerdoo-stamp h3{margin:0;font-size:.91rem;line-height:1.5;overflow-wrap:anywhere}
+.gerdoo-stamp small{color:var(--muted);font-size:.78rem}.gerdoo-stamp.earned small{color:var(--primary);font-weight:700}
+.gerdoo-saved-hero,.gerdoo-profile-hero{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 22px;background:linear-gradient(125deg,var(--surface),color-mix(in srgb,var(--accent) 20%,var(--surface)));border:1px solid var(--line);border-radius:23px;box-shadow:var(--shadow)}
+.gerdoo-saved-hero h2,.gerdoo-profile-hero h2{color:var(--primary);font-size:1.35rem;margin:0 0 4px}
+.gerdoo-saved-hero p,.gerdoo-profile-hero p{font-size:.88rem;color:var(--muted);margin:0}
+.gerdoo-saved-hero img,.gerdoo-profile-hero img{width:82px;height:82px;object-fit:contain;mix-blend-mode:multiply}
+body[data-mode=dark] .gerdoo-saved-hero img,body[data-mode=dark] .gerdoo-profile-hero img{mix-blend-mode:normal;border-radius:24px}
+@media(prefers-color-scheme:dark){body[data-mode=auto] .gerdoo-saved-hero img,body[data-mode=auto] .gerdoo-profile-hero img{mix-blend-mode:normal;border-radius:24px}}
+.gerdoo-saved-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.gerdoo-saved-card{display:flex;align-items:center;gap:8px;padding:10px;border-radius:20px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);min-width:0}
+.gerdoo-saved-content{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:start;padding:0;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.gerdoo-saved-content img{width:105px;height:90px;object-fit:cover;border-radius:13px;flex:none}
+.gerdoo-saved-content div{min-width:0}
+.gerdoo-saved-content h3{margin:4px 0;font-size:1rem;line-height:1.45}
+.gerdoo-saved-content p{margin:0;font-size:.82rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gerdoo-saved-cat{color:var(--primary);background:color-mix(in srgb,var(--accent) 24%,var(--surface));display:inline-block;border-radius:99px;font-weight:700;font-size:.74rem;padding:2px 8px}
+.gerdoo-saved-heart{border:0;border-radius:50%;padding:10px;width:39px;height:39px;display:grid;place-items:center;color:var(--primary);background:color-mix(in srgb,var(--accent) 23%,var(--surface));flex:none}
+.gerdoo-saved-heart svg{width:21px;height:21px}
+.gerdoo-profile-hero{justify-content:flex-start;margin-bottom:17px}.gerdoo-profile-hero h2{overflow-wrap:anywhere}.gerdoo-profile-hero .gerdoo-username{direction:ltr;text-align:start;unicode-bidi:isolate;overflow-wrap:anywhere}
+.gerdoo-profile-page .profile-details h2{color:var(--primary);margin:0 0 12px}.gerdoo-profile-page .profile-settings h2{color:var(--primary)}
+.gerdoo-profile-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:0}
+.gerdoo-profile-values>div{border-bottom:1px solid var(--line);padding:8px 0 12px;min-width:0}
+.gerdoo-profile-values dt{font-size:.81rem;color:var(--muted);margin-bottom:5px}
+.gerdoo-profile-values dd{color:var(--ink);margin:0;font-size:1rem;font-weight:700;overflow-wrap:anywhere}
+.gerdoo-profile-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}.gerdoo-account-actions{display:grid;gap:8px;margin-top:10px}
+.gerdoo-sync[hidden]{display:none!important}.gerdoo-sync:not([hidden]){margin-top:6px;font-size:.78rem;color:var(--muted)}
+@media(max-width:620px){
+ .gerdoo-category-arrow{width:34px;height:34px;padding:6px}.gerdoo-category-arrow svg{width:21px;height:21px}.gerdoo-category-hero img.food-sticker{max-width:calc(100% - 78px)}
+ .gerdoo-passport-cover{min-height:158px;padding:13px 15px;gap:7px;border-radius:21px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+ .gerdoo-passport-copy span{font-size:.95rem}.gerdoo-passport-copy p{margin-bottom:11px;font-size:.8rem}.gerdoo-passport-art{height:132px}.gerdoo-passport-art img{width:min(145px,100%)}.gerdoo-passport-progress{height:8px}
+ .gerdoo-stamp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.gerdoo-stamp{padding:12px 8px 10px;border-radius:17px}.gerdoo-stamp-mark{height:74px;width:74px}
+ .gerdoo-saved-grid{grid-template-columns:1fr;gap:10px}.gerdoo-saved-card{padding:9px;border-radius:17px}.gerdoo-saved-content{gap:9px}.gerdoo-saved-content img{width:83px;height:77px}.gerdoo-saved-heart{width:37px;height:37px}.gerdoo-saved-content p{font-size:.77rem}
+ .gerdoo-saved-hero,.gerdoo-profile-hero{padding:12px 15px;gap:12px}.gerdoo-saved-hero img,.gerdoo-profile-hero img{width:68px;height:68px}.gerdoo-saved-hero h2,.gerdoo-profile-hero h2{font-size:1.15rem}
+}
