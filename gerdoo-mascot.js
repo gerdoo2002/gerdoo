@@ -4,8 +4,9 @@
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
 const label={fa:'گردو را به نشان بالای صفحه برگردان',en:'Send Gerdoo back to the logo',ar:'أعد گردو إلى الشعار أعلى الصفحة'};
 const actions={home:'run',explore:'hop',place:'peek',saved:'pause',passport:'hop',more:'peek',stories:'pause',planner:'run',season:'hop',services:'peek'};
-let lastKey='',activePage='',button=null,motion=null,returning=false,schedule=null,generation=0,actIndex=0,lastTrack=null,lastPeek=null;
-const repertoire=['run','hop','peek','pause'];
+let lastKey='',activePage='',button=null,motion=null,returning=false,schedule=null,generation=0,actIndex=0,lastTrack=null,lastPeek=null,peekIndex=0;
+const repertoire=['run','peek','hop','peek','pause','peek'];
+const peekSides=['left','right','bottom','top'];
 const durations={run:3600,hop:4000,peek:3500,pause:3900};
 const rest=()=>900+Math.floor(Math.random()*201);
 const eligible=()=>!!actions[activePage]&&!!Element.prototype.animate&&!muted();
@@ -30,31 +31,43 @@ function safeTrack(action){
  const maxDistance=innerWidth<=620?220:340;
  const nav=document.querySelector('.mobile-nav'),nr=nav&&getComputedStyle(nav).display!=='none'?visibleRect(nav):null;
  const limit=Math.min(innerHeight-12,nr?nr.top-8:innerHeight-12);
- const cards='.card,.discovery-card,.gerdoo-saved-card,.gerdoo-profile-hero,.gerdoo-passport-cover,.gerdoo-saved-hero,.gerdoo-memory-link,.home-travel-banner,.panel,.detail-intro,.hero,article';
+ const cards='.card,.place-card,.entry-card,.discovery-card,.gerdoo-saved-card,.gerdoo-profile-hero,.gerdoo-passport-cover,.gerdoo-saved-hero,.gerdoo-memory-link,.home-travel-banner,.panel,.detail-intro,.hero,article';
  const obstacles=[];
  for(const el of document.querySelectorAll('#app :is(button,a,input,textarea,select,summary,label,img,p,h1,h2,h3,h4,small,svg,[role="button"],'+cards+')')){
   if(getComputedStyle(el).visibility==='hidden')continue;
   const r=visibleRect(el);if(r)obstacles.push(r);
  }
- // Actual edge peeks: the sprite begins behind the upper edge of a real card,
- // then reveals only the portion that fits in the verified empty strip above it.
+ // A clipped sprite really emerges from a card edge, not across its content.
+ // Rotate the art so its head leads from either side or beneath the card.
  if(action==='peek'){
-  let best=null;
-  for(const el of main.querySelectorAll(cards)){
-   const r=visibleRect(el);if(!r||r.width<size+22||r.top<hr.bottom+24||r.top>limit-8)continue;
-   const edge=r.top-1;
-   for(const reveal of [size-5,Math.round(size*.76),Math.round(size*.62)]){
-    if(edge-reveal-3<hr.bottom)continue;
-    for(const x of [r.left+12,r.right-size-12,r.left+(r.width-size)/2]){
-     if(x<5||x+size>innerWidth-5)continue;
-     const strip={x:x-3,y:edge-reveal-2,w:size+6,h:reveal+2};
-     if(obstacles.some(o=>intersects(strip,o)))continue;
-     const score=reveal*5-(edge-hr.bottom)*.07+diversity(x,edge-reveal,0,lastPeek||lastTrack);
-     if(!best||score>best.score)best={x,y:edge-reveal,edge,reveal,size,d:0,score};
+  const controls=Array.from(document.querySelectorAll('#app input,#app textarea,#app select,#app .mobile-nav button,#app .topbar button')).map(visibleRect).filter(Boolean);
+  const order=peekSides.map((_,i)=>peekSides[(peekIndex+i)%peekSides.length]);
+  for(const side of order){
+   let best=null;
+   const vertical=side==='top'||side==='bottom';
+   for(const el of main.querySelectorAll(cards)){
+    const r=visibleRect(el);if(!r||r.width<size+12||r.height<size+12)continue;
+    // On narrow phones a slightly inset peek is preferable to a
+    // nearly invisible character: keep the clipped face tappable.
+    const baseEdge=side==='top'?r.top-1:side==='bottom'?r.bottom+1:side==='left'?r.left-1:r.right+1;
+    const positions=vertical?[r.left+10,r.right-size-10,r.left+(r.width-size)/2]:[r.top+10,r.bottom-size-10,r.top+(r.height-size)/2];
+    for(const inset of [0,10,18])for(const reveal of [size-5,Math.round(size*.76),Math.round(size*.62),Math.round(size*.45)])for(const cross of positions){
+     const edge=baseEdge+inset*(side==='left'||side==='top'?1:-1);
+     const x=vertical?cross:side==='left'?edge-reveal:edge;
+     const y=vertical?(side==='top'?edge-reveal:edge):cross;
+     const strip={x:x-1,y:y-1,w:(vertical?size:reveal)+2,h:(vertical?reveal:size)+2};
+     if(strip.x<2||strip.x+strip.w>innerWidth-2||strip.y<hr.bottom+2||strip.y+strip.h>limit)continue;
+     // Prefer truly empty strips; a briefly overlapping card edge is
+     // permitted by the owner, but don't cover input or navigation controls.
+     const overlaps=obstacles.filter(o=>intersects(strip,o)).length;
+     if(!inset&&overlaps)continue;
+     if(inset&&(!overlaps||controls.some(cr=>intersects(strip,cr))))continue;
+     const score=reveal*5-inset*6-overlaps*10-(y-hr.bottom)*.07+diversity(x,y,0,lastPeek||lastTrack);
+     if(!best||score>best.score)best={x,y,edge,reveal,size,d:0,side,score};
     }
    }
+   if(best){peekIndex=(peekSides.indexOf(side)+1)%peekSides.length;return best}
   }
-  if(best)return best;
  }
  // Search measured whitespace across the full page, preferring longer tracks.
  // For every possible row the forbidden horizontal intervals are expanded for
@@ -100,7 +113,14 @@ const position=(x,y,scale=1,rotate=0)=>'translate3d('+x+'px,'+y+'px,0) scale('+s
 const frame=(x,y,opacity=1,scale=1,rotate=0,offset)=>({transform:position(x,y,scale,rotate),opacity,...(offset===undefined?{}:{offset})});
 function keyframes(track,action,reverse){
  if(action==='peek'&&track.edge!==undefined){
-  const peekFrame=(rise,opacity,offset)=>({...frame(track.x,track.edge-rise,opacity,1,0,offset),clipPath:'inset(0 0 '+(track.size-rise)+'px 0)'});
+  const {side,edge,size}=track;
+  const peekFrame=(rise,opacity,offset)=>{
+   const hidden=size-rise;
+   const x=side==='left'?edge-rise:side==='right'?edge-hidden:track.x;
+   const y=side==='top'?edge-rise:side==='bottom'?edge-hidden:track.y;
+   const clip=side==='top'?'0 0 '+hidden+'px 0':side==='bottom'?hidden+'px 0 0 0':side==='left'?'0 '+hidden+'px 0 0':'0 0 0 '+hidden+'px';
+   return {...frame(x,y,opacity,1,0,offset),clipPath:'inset('+clip+')'};
+  };
   const n=track.reveal;
   return [peekFrame(0,0,0),peekFrame(1,1,.04),peekFrame(n,1,.23),peekFrame(n-3,1,.46),peekFrame(n,1,.63),peekFrame(n,1,.78),peekFrame(1,1,.96),peekFrame(0,0,1)];
  }
@@ -129,7 +149,7 @@ function returnToLogo(){
  returning=true;clearTimeout(schedule);schedule=null;
  if(motion)motion.cancel();
  const x=from.left,y=from.top,toX=target.left+(target.width-from.width)/2,toY=target.top+(target.height-from.height)/2;
- button.style.pointerEvents='none';button.tabIndex=-1;button.dataset.trot='true';
+ button.style.pointerEvents='none';button.tabIndex=-1;button.dataset.trot='true';delete button.dataset.peek;
  if(document.activeElement===button)button.blur();
  window.scrollTo({top:0,behavior:'smooth'});
  const duration=Math.min(1100,Math.max(500,Math.hypot(toX-x,toY-y)*1.8));
@@ -149,7 +169,7 @@ function start(ticket){
  const track=safeTrack(action);
  if(!track){queue(1000);return}
  actIndex++;lastTrack=track;if(track.edge!==undefined)lastPeek=track;
- button=makeButton();button.dataset.trot=action==='run'?'true':'false';
+ button=makeButton();if(track.side)button.dataset.peek=track.side;button.dataset.trot=action==='run'?'true':'false';
  motion=button.animate(keyframes(track,action,reverse),{duration:durations[action],easing:'linear',fill:'both'});
  const current=motion;
  motion.onfinish=()=>{if(ticket===generation&&motion===current&&!returning){clear();queue()}};
@@ -160,7 +180,7 @@ function afterNavigation(page,key){
   else if(!returning)queue(220);
   return;
  }
- lastKey=key;activePage=page;actIndex=Math.max(0,repertoire.indexOf(actions[page]));lastTrack=null;lastPeek=null;clear();
+ lastKey=key;activePage=page;actIndex=Math.max(0,repertoire.indexOf(actions[page]));lastTrack=null;lastPeek=null;peekIndex=0;clear();
  // Navigation often resets scroll immediately after render; wait for the new layout.
  queue(180);
 }
