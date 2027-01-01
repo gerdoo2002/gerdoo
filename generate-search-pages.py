@@ -58,7 +58,18 @@ for p in detail:
   body=anchor(cityfile(c,l),w[6]+' '+cities[c][i])+'<h1>'+esc(name)+'</h1><p>'+esc(summary)+'</p>'+image+section(w[2],field(p,'gerdooTip',i))+section(w[1],field(p,'historyDetails',i))+section(w[3],field(p,'address',i))+anchor(appurl(c,l,p['id']),w[4],'cta')+'<p>'+esc(w[9])+'</p>'
   page(l,name+' | '+cities[c][i]+' | گردو',summary,placefile(p,l),{a:placefile(p,a) for a in langs},body,c)
 ns='http://www.sitemaps.org/schemas/sitemap/0.9'
-ET.register_namespace('',ns); tree=ET.Element('{'+ns+'}urlset')
-for u in urls: ET.SubElement(ET.SubElement(tree,'{'+ns+'}url'),'{'+ns+'}loc').text=u
+image_ns='http://www.google.com/schemas/sitemap-image/1.1'
+ET.register_namespace('',ns); ET.register_namespace('image',image_ns)
+tree=ET.Element('{'+ns+'}urlset')
+media='gerdoo-media.html'
+cover='gerdoo-local-experiences-cover.jpg'
+media_images=[cover,'gerdoo-experience-kalamkari.webp','gerdoo-experience-palangan-daf.webp','gerdoo-experience-khaf-dotar.webp','gerdoo-experience-isfahan-beryani.webp']
+if (ROOT/media).is_file(): urls.append(BASE+media)
+for u in urls:
+ node=ET.SubElement(tree,'{'+ns+'}url')
+ ET.SubElement(node,'{'+ns+'}loc').text=u
+ imgs=[cover] if u==BASE else media_images if u==BASE+media else []
+ for image in imgs:
+  if (ROOT/image).is_file(): ET.SubElement(ET.SubElement(node,'{'+image_ns+'}image'),'{'+image_ns+'}loc').text=BASE+image
 ET.ElementTree(tree).write(ROOT/'sitemap.xml',encoding='utf-8',xml_declaration=True)
 print('Generated',len(urls),'URLs;',len(detail),'illustrated places; all',len(published),'in city directories')
