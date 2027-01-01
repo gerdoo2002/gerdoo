@@ -19,3 +19,17 @@
 .gerdoo-admin-stars{display:inline-block;color:var(--primary);font-weight:700;margin-top:8px}
 .gerdoo-admin-pagination{margin-top:16px;font-size:.85rem}
 @media(max-width:600px){.gerdoo-admin-tabs,.gerdoo-admin-user-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.gerdoo-admin-card{padding:12px}}
+/* Analytics dashboard, isolated to the owner area. */
+.gerdoo-admin-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.traffic-period{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.traffic-period .active{outline:2px solid var(--primary)}
+.traffic-kpis,.traffic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:12px}
+.traffic-kpis section{display:grid;gap:6px;color:var(--muted)}
+.traffic-kpis strong{font-size:clamp(1.5rem,4vw,2.5rem);color:var(--primary)}
+.traffic-chart{display:flex;align-items:end;gap:3px;height:130px;margin-top:12px;direction:ltr;border-bottom:1px solid var(--line)}
+.traffic-day{flex:1;height:100%;display:flex;align-items:end;min-width:0}.traffic-day span{width:100%;background:var(--primary);border-radius:3px 3px 0 0}
+.traffic-chart-dates{display:flex;justify-content:space-between;direction:ltr;color:var(--muted);margin-top:8px}
+.traffic-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;margin-top:13px}
+.traffic-row label{overflow-wrap:anywhere}.traffic-row progress{grid-column:1/-1;width:100%;height:8px;accent-color:var(--primary)}
+.traffic-daily-list{max-height:260px;overflow:auto}.traffic-daily-list div{display:flex;justify-content:space-between;padding:4px 0}
+@media(max-width:600px){.gerdoo-admin-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.traffic-grid{grid-template-columns:1fr}.traffic-chart{gap:1px}}
